@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E3F1FD" />
+  <title>Señales — Aprende Lengua de Señas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+     * 1. TEMAS DEL CIELO (4 CLAROS + MODO OSCURO NOCHE ESTRELLADA)
+     * ========================================================================= */
+    :root {
+      --bg-top: #F2F8FE;
+      --bg-bottom: #E3F1FD;
+      --surface: rgba(255, 255, 255, 0.80);
+      --surface-solid: #FFFFFF;
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --border: rgba(91, 164, 229, 0.24);
+      --border-strong: rgba(91, 164, 229, 0.48);
+      --accent: #5BA4E5;
+      --accent-soft: #D6ECFE;
+      --accent-deep: #2C5D8A;
+      --text: #1E3A56;
+      --text-muted: #5C7B99;
+      --success: #3FA37C;
+      --success-bg: rgba(63, 163, 124, 0.14);
+      --warm: #D9825B;
+      --warm-bg: rgba(217, 130, 91, 0.14);
+      --gold: #C89B3C;
+      --gold-bg: rgba(200, 155, 60, 0.15);
+      --shadow: 0 12px 32px rgba(44, 93, 138, 0.08);
+      --shadow-sm: 0 4px 14px rgba(44, 93, 138, 0.06);
+      --orb-1: rgba(188, 224, 253, 0.65);
+      --orb-2: rgba(255, 255, 255, 0.88);
+      --hand-stroke: #2C5D8A;
+      --hand-fill: #F7FBFF;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="alba"] {
+      --bg-top: #FFF7F5; --bg-bottom: #FBE9E7;
+      --surface: rgba(255, 255, 255, 0.82); --surface-solid: #FFFFFF;
+      --border: rgba(224, 138, 138, 0.24); --border-strong: rgba(224, 138, 138, 0.48);
+      --accent: #D97E8A; --accent-soft: #F9DCE0; --accent-deep: #8A4250;
+      --text: #4A2830; --text-muted: #8A656E;
+      --orb-1: rgba(248, 211, 216, 0.6); --orb-2: rgba(255, 243, 232, 0.85);
+      --hand-stroke: #8A4250; --hand-fill: #FFFBFB;
+    }
+
+    [data-theme="menta"] {
+      --bg-top: #F2FBF8; --bg-bottom: #E0F4EE;
+      --surface: rgba(255, 255, 255, 0.82); --surface-solid: #FFFFFF;
+      --border: rgba(74, 168, 145, 0.24); --border-strong: rgba(74, 168, 145, 0.48);
+      --accent: #4AA891; --accent-soft: #CDEEE4; --accent-deep: #256355;
+      --text: #1B4239; --text-muted: #567D74;
+      --orb-1: rgba(191, 232, 220, 0.62); --orb-2: rgba(255, 255, 255, 0.85);
+      --hand-stroke: #256355; --hand-fill: #F6FCFA;
+    }
+
+    [data-theme="lavanda"] {
+      --bg-top: #F7F5FE; --bg-bottom: #EBE6FA;
+      --surface: rgba(255, 255, 255, 0.82); --surface-solid: #FFFFFF;
+      --border: rgba(139, 121, 212, 0.24); --border-strong: rgba(139, 121, 212, 0.48);
+      --accent: #8B79D4; --accent-soft: #E0D8FB; --accent-deep: #4E3E8C;
+      --text: #2F2557; --text-muted: #6C6291;
+      --orb-1: rgba(215, 206, 250, 0.6); --orb-2: rgba(255, 255, 255, 0.85);
+      --hand-stroke: #4E3E8C; --hand-fill: #FAF8FF;
+    }
+
+    [data-theme="noche"] {
+      --bg-top: #0D1726; --bg-bottom: #132238;
+      --surface: rgba(21, 36, 58, 0.86); --surface-solid: #15243A; --surface-hover: rgba(30, 50, 78, 0.96);
+      --border: rgba(124, 196, 250, 0.20); --border-strong: rgba(124, 196, 250, 0.44);
+      --accent: #7CC4FA; --accent-soft: rgba(124, 196, 250, 0.18); --accent-deep: #B9E1FF;
+      --text: #EAF4FF; --text-muted: #93B1CE;
+      --success: #5CD1A3; --success-bg: rgba(92, 209, 163, 0.16);
+      --warm: #F0A37E; --warm-bg: rgba(240, 163, 126, 0.16);
+      --gold: #F2C96B; --gold-bg: rgba(242, 201, 107, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.36); --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
+      --orb-1: rgba(124, 196, 250, 0.12); --orb-2: rgba(74, 130, 196, 0.10);
+      --hand-stroke: #B9E1FF; --hand-fill: #1A2D47;
+    }
+
+    /* =========================================================================
+     * 2. BASE Y FONDO CELESTIAL
+     * ========================================================================= */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100dvh;
+      font-family: var(--font-sans); color: var(--text);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      transition: background 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .sky-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sky-orb {
+      position: absolute; border-radius: 50%; filter: blur(58px); opacity: 0.72;
+      animation: floatOrb 24s ease-in-out infinite alternate;
+    }
+    .sky-orb.o1 { width: 380px; height: 380px; top: -110px; left: -90px; background: var(--orb-1); }
+    .sky-orb.o2 { width: 440px; height: 440px; bottom: -140px; right: -100px; background: var(--orb-2); animation-delay: -8s; }
+    .sky-orb.o3 { width: 260px; height: 260px; top: 38%; left: 62%; background: var(--orb-1); animation-duration: 30s; opacity: 0.45; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(26px, -22px) scale(1.08); }
+    }
+    .sky-stars {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.5s ease;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 18%, rgba(255,255,255,0.75), transparent),
+        radial-gradient(1px 1px at 32% 42%, rgba(185,225,255,0.6), transparent),
+        radial-gradient(1.5px 1.5px at 74% 16%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 86% 52%, rgba(185,225,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 56% 78%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1px 1px at 20% 82%, rgba(185,225,255,0.5), transparent);
+    }
+    [data-theme="noche"] .sky-stars { opacity: 1; }
+
+    /* =========================================================================
+     * 3. HEADER Y NAVEGACIÓN
+     * ========================================================================= */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .header-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1; color: var(--accent-deep); }
+    .brand-sub { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    .desktop-nav { display: none; align-items: center; gap: 5px; }
+    @media (min-width: 820px) { .desktop-nav { display: flex; } }
+
+    .nav-pill {
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.86rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all 0.2s ease;
+    }
+    .nav-pill:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-pill.active { color: var(--accent-deep); background: var(--accent-soft); border-color: var(--border-strong); }
+
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .save-pill-btn {
+      border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--accent-deep);
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow-sm); transition: all 0.2s ease;
+    }
+    .save-pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .saved-dot { font-size: 0.72rem; color: var(--success); font-weight: 700; }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--accent-deep);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s ease; box-shadow: var(--shadow-sm);
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .icon-btn.active-audio { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: var(--surface-solid); border-top: 1px solid var(--border);
+      padding: 7px 8px calc(7px + var(--safe-bottom));
+      box-shadow: 0 -6px 24px rgba(44, 93, 138, 0.08);
+    }
+    @media (min-width: 820px) { .mobile-nav { display: none; } }
+    .mnav-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.70rem; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: 14px; cursor: pointer;
+    }
+    .mnav-btn.active { color: var(--accent-deep); background: var(--accent-soft); }
+
+    /* =========================================================================
+     * 4. CONTENEDOR, TARJETAS Y BOTONES
+     * ========================================================================= */
+    main {
+      position: relative; z-index: 2; max-width: 980px; margin: 0 auto;
+      padding: 20px 15px calc(92px + var(--safe-bottom));
+    }
+    @media (min-width: 820px) { main { padding: 28px 24px 60px; } }
+
+    .view { display: none; animation: fadeIn 0.3s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
+    }
+    h1, h2, h3 { font-family: var(--font-serif); margin: 0; font-weight: 600; color: var(--text); }
+
+    .btn {
+      font-family: var(--font-sans); font-weight: 600; font-size: 0.9rem;
+      padding: 11px 20px; border-radius: 999px; border: 1px solid transparent;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: #fff; box-shadow: 0 8px 20px rgba(91, 164, 229, 0.26);
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-soft { background: var(--accent-soft); color: var(--accent-deep); border-color: var(--border); }
+    .btn-soft:hover { border-color: var(--accent); }
+    .btn-outline { background: var(--surface-solid); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
+
+    /* =========================================================================
+     * 5. PORTADA, NAVEGADOR DE RANGOS Y RUTA DE 40 NIVELES
+     * ========================================================================= */
+    .hero-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 16px; margin-bottom: 18px; padding: 20px 22px;
+    }
+    .hero-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }
+    .hero-greeting { font-size: 1.85rem; line-height: 1.08; }
+    .hero-sub { font-size: 0.86rem; color: var(--text-muted); margin: 5px 0 0; }
+    .quick-load-link {
+      background: none; border: none; padding: 0; margin-top: 6px;
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600;
+      color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    }
+
+    .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .stat-chip {
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px;
+      padding: 8px 12px; display: flex; flex-direction: column; min-width: 78px; text-align: center;
+    }
+    .stat-chip strong { font-size: 1.05rem; color: var(--accent-deep); }
+    .stat-chip span { font-size: 0.66rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Navegador rápido de 5 Rangos */
+    .rank-nav {
+      display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px;
+      scrollbar-width: none; margin-bottom: 14px;
+    }
+    .rank-nav::-webkit-scrollbar { display: none; }
+    .rank-tab {
+      flex-shrink: 0; border: 1.5px solid var(--border); background: var(--surface);
+      border-radius: 18px; padding: 10px 14px; cursor: pointer; text-align: left;
+      min-width: 152px; transition: all 0.2s ease; box-shadow: var(--shadow-sm);
+    }
+    .rank-tab:hover { border-color: var(--accent); }
+    .rank-tab.active {
+      border-color: var(--accent); background: var(--surface-solid);
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm);
+    }
+    .rank-tab-code { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .rank-tab-name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .rank-mini-bar { height: 5px; border-radius: 999px; background: var(--accent-soft); margin-top: 6px; overflow: hidden; }
+    .rank-mini-fill { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.35s ease; }
+
+    .path-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+    .toggle-wrap { display: inline-flex; align-items: center; gap: 9px; font-size: 0.82rem; color: var(--text-muted); cursor: pointer; }
+    .switch {
+      width: 42px; height: 24px; border-radius: 999px; background: var(--border-strong);
+      position: relative; transition: background 0.25s ease; flex-shrink: 0;
+    }
+    .switch::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+      border-radius: 50%; background: #fff; transition: transform 0.25s ease; box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+    .switch.on { background: var(--accent); }
+    .switch.on::after { transform: translateX(18px); }
+
+    .unit-section { margin-bottom: 26px; }
+    .unit-banner {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: 15px 18px; display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; box-shadow: var(--shadow-sm);
+    }
+    .unit-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .unit-title { font-size: 1.5rem; }
+    .unit-desc { font-size: 0.82rem; color: var(--text-muted); margin: 2px 0 0; }
+
+    .nodes-path { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 6px 0; }
+    .level-node-wrap { display: flex; flex-direction: column; align-items: center; }
+    .level-node-wrap.offset-left { transform: translateX(-40px); }
+    .level-node-wrap.offset-right { transform: translateX(40px); }
+
+    .level-node {
+      width: 76px; height: 76px; border-radius: 50%;
+      border: 3px solid var(--border-strong); background: var(--surface-solid); color: var(--accent-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: var(--shadow); transition: all 0.22s ease;
+    }
+    .level-node:hover:not(.locked) { transform: scale(1.06); border-color: var(--accent); }
+    .level-node.current {
+      border-color: var(--accent); background: linear-gradient(145deg, var(--accent), var(--accent-deep));
+      color: #fff; box-shadow: 0 0 0 8px var(--accent-soft), var(--shadow);
+    }
+    .level-node.completed { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .level-node.exam { border-color: var(--gold); background: var(--gold-bg); color: var(--gold); width: 84px; height: 84px; }
+    .level-node.exam.completed { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .level-node.locked { opacity: 0.48; cursor: not-allowed; filter: grayscale(0.45); }
+    .level-num { font-size: 0.7rem; font-weight: 700; }
+    .level-label { margin-top: 7px; font-size: 0.84rem; font-weight: 600; text-align: center; max-width: 210px; }
+    .level-sublabel { font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+
+    /* =========================================================================
+     * 6. VOCABULARIO (96 SEÑAS)
+     * ========================================================================= */
+    .search-input {
+      width: 100%; padding: 12px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      font-family: var(--font-sans); font-size: 0.92rem; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .filter-chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .filter-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface-solid); color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; padding: 6px 13px; border-radius: 999px; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(154px, 1fr)); gap: 12px; }
+    .sign-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 13px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      cursor: pointer; transition: all 0.2s ease; position: relative; box-shadow: var(--shadow-sm);
+    }
+    .sign-card:hover { transform: translateY(-3px); border-color: var(--accent); background: var(--surface-hover); }
+    .sign-card-badges { position: absolute; top: 9px; right: 10px; display: flex; gap: 4px; font-size: 0.8rem; }
+    .sign-card-word { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin-top: 6px; }
+    .sign-card-cat { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+    /* =========================================================================
+     * 7. MODALES, LECCIÓN (8 TIPOS) Y GUARDADO ULTRA-FÁCIL
+     * ========================================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(13, 23, 38, 0.44); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 12px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 0.22s ease; }
+    .modal-box {
+      width: 100%; max-width: 570px; max-height: 92dvh; overflow-y: auto;
+      background: var(--surface-solid); border: 1px solid var(--border);
+      border-radius: 28px; padding: 20px; box-shadow: var(--shadow);
+    }
+
+    .lesson-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .progress-track { flex: 1; height: 9px; border-radius: 999px; background: var(--accent-soft); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-deep)); border-radius: 999px; transition: width 0.35s ease; }
+
+    .ex-type-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .ex-prompt { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.2; margin-bottom: 14px; }
+    .scenario-box {
+      background: var(--bg-top); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px 15px; font-size: 0.92rem; line-height: 1.48; margin-bottom: 14px; font-style: italic;
+    }
+
+    .svg-stage {
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+      padding: 12px; border-radius: 22px; background: var(--bg-top); border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .speed-bar { display: inline-flex; gap: 4px; background: var(--surface-solid); padding: 3px; border-radius: 999px; border: 1px solid var(--border); }
+    .speed-btn {
+      border: none; background: transparent; color: var(--text-muted); font-family: var(--font-sans);
+      font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .speed-btn.active { background: var(--accent); color: #fff; }
+
+    .guide-list { display: grid; gap: 7px; margin-bottom: 16px; text-align: left; }
+    .guide-row { background: var(--bg-top); border-radius: 13px; padding: 9px 13px; font-size: 0.83rem; line-height: 1.38; }
+    .guide-row strong { color: var(--accent-deep); }
+
+    .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+    .opt-btn {
+      border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text);
+      border-radius: 16px; padding: 12px 10px; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-top); }
+    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .opt-btn.wrong { border-color: var(--warm); background: var(--warm-bg); color: var(--warm); }
+
+    .match-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .match-col { display: flex; flex-direction: column; gap: 8px; }
+    .match-item {
+      min-height: 64px; padding: 7px 9px; border-radius: 15px; border: 1.5px solid var(--border);
+      background: var(--surface-solid); color: var(--text); font-weight: 600; font-size: 0.86rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.16s ease;
+    }
+    .match-item.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .match-item.matched { border-color: var(--success); background: var(--success-bg); opacity: 0.55; pointer-events: none; }
+    .match-item.wrong { border-color: var(--warm); background: var(--warm-bg); }
+
+    .build-slots {
+      min-height: 58px; border: 1.5px dashed var(--border-strong); border-radius: 16px; padding: 9px;
+      display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; background: var(--bg-top);
+    }
+    .build-bank { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-bottom: 12px; }
+    .word-token {
+      border: 1.5px solid var(--border); background: var(--surface-solid); color: var(--text);
+      padding: 8px 13px; border-radius: 13px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .word-token.used { opacity: 0.35; pointer-events: none; }
+
+    .feedback-bar {
+      border-radius: 16px; padding: 13px 15px; margin-top: 10px;
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .feedback-bar.show { display: flex; animation: fadeIn 0.2s ease; }
+    .feedback-bar.ok { background: var(--success-bg); border: 1px solid var(--success); }
+    .feedback-bar.retry { background: var(--warm-bg); border: 1px solid var(--warm); }
+    .feedback-text { font-size: 0.84rem; line-height: 1.4; flex: 1; min-width: 170px; }
+
+    /* Panel de Guardado Ultra-Fácil */
+    .save-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+    .save-tab {
+      border: 1px solid var(--border); background: var(--bg-top); color: var(--text-muted);
+      font-family: var(--font-sans); font-size: 0.74rem; font-weight: 600;
+      padding: 9px 6px; border-radius: 14px; cursor: pointer; text-align: center;
+    }
+    .save-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .save-pane { display: none; }
+    .save-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .short-code-box {
+      font-family: monospace; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em;
+      text-align: center; padding: 13px; border-radius: 16px;
+      background: var(--bg-top); border: 1.5px dashed var(--accent); color: var(--accent-deep);
+      margin: 10px 0; user-select: all;
+    }
+    .slot-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg-top); margin-bottom: 9px;
+    }
+    .drop-zone {
+      border: 2px dashed var(--border-strong); border-radius: 18px; padding: 22px 14px;
+      text-align: center; background: var(--bg-top); cursor: pointer; transition: all 0.2s ease;
+    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .preview-banner {
+      background: var(--success-bg); border: 1px solid var(--success); border-radius: 16px;
+      padding: 12px 14px; margin-top: 10px; font-size: 0.84rem; display: none;
+    }
+    .preview-banner.show { display: block; }
+
+    /* Temas y ajustes */
+    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px; margin-top: 12px; }
+    .theme-card {
+      border: 1.5px solid var(--border); background: var(--surface-solid); border-radius: 16px;
+      padding: 11px 8px; cursor: pointer; text-align: center;
+    }
+    .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .theme-swatch { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto 7px; border: 2px solid rgba(255,255,255,0.6); }
+    .theme-name { font-size: 0.78rem; font-weight: 600; }
+
+    .range-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .range-row:last-child { border-bottom: none; }
+    input[type="range"] { accent-color: var(--accent); }
+
+    /* Certificado Experto */
+    .cert-card {
+      border: 2px solid var(--gold); border-radius: 22px; padding: 22px 18px;
+      background: linear-gradient(160deg, var(--bg-top), var(--surface-solid));
+      text-align: center; margin: 12px 0;
+    }
+
+    .toast {
+      position: fixed; bottom: calc(84px + var(--safe-bottom)); left: 50%;
+      transform: translateX(-50%) translateY(16px); z-index: 95;
+      background: var(--accent-deep); color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.28s ease;
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================================
+     * 8. ANIMACIONES DE SEÑAS SVG + VELOCIDADES
+     * ========================================================================= */
+    .sign-svg { --anim-mult: 1; }
+    .sign-svg.speed-slow { --anim-mult: 1.65; }
+    .sign-svg.speed-normal { --anim-mult: 1; }
+    .sign-svg.speed-fluid { --anim-mult: 0.62; }
+
+    .sign-svg .anim-wave   { transform-origin: 60px 92px; animation: signWave calc(1.9s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-up     { animation: signUp calc(1.7s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-down   { animation: signDown calc(1.7s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-circle { transform-origin: 60px 62px; animation: signCircle calc(2.2s * var(--anim-mult)) linear infinite; }
+    .sign-svg .anim-tap    { animation: signTap calc(1.3s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-pulse  { transform-origin: 60px 60px; animation: signPulse calc(2.0s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-lr     { animation: signLR calc(1.7s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-out    { animation: signOut calc(1.6s * var(--anim-mult)) ease-in-out infinite; }
+    .sign-svg .anim-cross  { transform-origin: 60px 60px; animation: signCross calc(1.8s * var(--anim-mult)) ease-in-out infinite; }
+
+    @keyframes signWave   { 0%,100%{ transform: rotate(-9deg); } 50%{ transform: rotate(11deg); } }
+    @keyframes signUp     { 0%,100%{ transform: translateY(5px); } 50%{ transform: translateY(-8px); } }
+    @keyframes signDown   { 0%,100%{ transform: translateY(-5px); } 50%{ transform: translateY(8px); } }
+    @keyframes signCircle { 0%{ transform: translate(0,0); } 25%{ transform: translate(5px,-4px); } 50%{ transform: translate(0,-7px); } 75%{ transform: translate(-5px,-4px); } 100%{ transform: translate(0,0); } }
+    @keyframes signTap    { 0%,100%{ transform: scale(1); } 45%{ transform: scale(0.93) translateY(3px); } }
+    @keyframes signPulse  { 0%,100%{ transform: scale(1); opacity: 0.92; } 50%{ transform: scale(1.06); opacity: 1; } }
+    @keyframes signLR     { 0%,100%{ transform: translateX(-6px); } 50%{ transform: translateX(6px); } }
+    @keyframes signOut    { 0%,100%{ transform: scale(0.94); } 50%{ transform: scale(1.07) translateY(-3px); } }
+    @keyframes signCross  { 0%,100%{ transform: rotate(-5deg) scale(0.97); } 50%{ transform: rotate(5deg) scale(1.03); } }
+  </style>
+</head>
+<body>
+  <div class="sky-bg" aria-hidden="true">
+    <div class="sky-orb o1"></div>
+    <div class="sky-orb o2"></div>
+    <div class="sky-orb o3"></div>
+    <div class="sky-stars"></div>
+  </div>
+
+  <!-- Encabezado -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchView('learn')" role="button" tabindex="0">
+        <div id="header-logo"></div>
+        <div>
+          <span class="brand-title">Señales</span>
+          <span class="brand-sub">Lengua de Señas</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav">
+        <button class="nav-pill active" data-view="learn" onclick="switchView('learn')">Aprender (40)</button>
+        <button class="nav-pill" data-view="vocab" onclick="switchView('vocab')">Vocabulario (96)</button>
+        <button class="nav-pill" data-view="practice" onclick="switchView('practice')">Práctica Libre</button>
+        <button class="nav-pill" data-view="progress" onclick="switchView('progress')">Progreso y Temas</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="save-pill-btn" onclick="openSaveModal()" title="Guardar o cargar progreso en 1 toque">
+          <span>Guardar / Cargar</span>
+          <span class="saved-dot" id="header-saved-dot">✓</span>
+        </button>
+        <button class="icon-btn" id="btn-music-top" title="Música ambiental" onclick="toggleMusic()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sfx-top" title="Efectos de sonido" onclick="toggleSfx()">
+          <svg id="icon-sfx" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-dark-top" title="Modo oscuro" onclick="toggleDarkMode()">
+          <svg id="icon-sun-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. VISTA APRENDER -->
+    <section id="view-learn" class="view active">
+      <div class="card hero-card">
+        <div class="hero-left">
+          <div id="hero-logo"></div>
+          <div>
+            <h1 class="hero-greeting" id="hero-greeting">Bienvenido a Señales</h1>
+            <p class="hero-sub" id="hero-rank-sub">Rango actual: Principiante (A1) · Sin vidas ni prisas</p>
+            <button class="quick-load-link" onclick="openSaveModal('code')">¿Ya tienes progreso? Cargar rápido</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-chip"><strong id="stat-levels">0/40</strong><span>Niveles</span></div>
+          <div class="stat-chip"><strong id="stat-learned">0/96</strong><span>Señas</span></div>
+          <div class="stat-chip"><strong id="stat-xp">0</strong><span>XP</span></div>
+        </div>
+      </div>
+
+      <!-- Navegador rápido de los 5 Rangos -->
+      <div class="rank-nav" id="rank-nav"></div>
+
+      <div class="path-toolbar">
+        <div>
+          <h2 id="active-rank-title" style="font-size:1.55rem;">Principiante (A1)</h2>
+          <p id="active-rank-desc" style="margin:2px 0 0; font-size:0.83rem; color:var(--text-muted);">Cielo de Mañana · Niveles 1 al 10</p>
+        </div>
+        <div class="toggle-wrap" onclick="toggleFreeExplore()">
+          <span>Exploración libre</span>
+          <div class="switch" id="switch-explore"></div>
+        </div>
+      </div>
+
+      <div id="units-container"></div>
+    </section>
+
+    <!-- 2. VISTA VOCABULARIO (96 SEÑAS) -->
+    <section id="view-vocab" class="view">
+      <div class="card" style="margin-bottom:16px;">
+        <h2 style="font-size:1.7rem; margin-bottom:4px;">Diccionario Visual (96 Señas)</h2>
+        <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-muted);">Filtra por Rango, Unidad o estado y ajusta la velocidad de cada seña.</p>
+        <input type="text" id="vocab-search" class="search-input" placeholder="Buscar seña (ej. Amor, Café, Interpretar, Dónde...)" oninput="renderVocab()" style="margin-bottom:10px;" />
+        <div class="filter-chips" id="vocab-rank-filters" style="margin-bottom:6px;"></div>
+        <div class="filter-chips" id="vocab-unit-filters"></div>
+      </div>
+      <div class="vocab-grid" id="vocab-grid"></div>
+    </section>
+
+    <!-- 3. VISTA PRÁCTICA LIBRE -->
+    <section id="view-practice" class="view">
+      <div class="card" style="text-align:center; padding:26px 20px; margin-bottom:16px;">
+        <div id="practice-logo" style="margin-bottom:8px;"></div>
+        <h2 style="font-size:1.85rem; margin-bottom:6px;">Práctica Libre y Fluida</h2>
+        <p style="max-width:480px; margin:0 auto 18px; font-size:0.88rem; color:var(--text-muted);">
+          Repasa a tu ritmo con ejercicios variados, diálogos en secuencia y comprensión fluida.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:9px; justify-content:center;">
+          <button class="btn btn-primary" onclick="startFreePractice('learned')">Repasar aprendidas</button>
+          <button class="btn btn-soft" onclick="startFreePractice('all')">Mezcla completa (96)</button>
+          <button class="btn btn-outline" onclick="startFreePractice('expert')">Reto Fluido Experto</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.35rem; margin-bottom:12px;">Practicar por Unidad Cotidiana</h3>
+        <div class="options-grid" id="practice-units"></div>
+      </div>
+    </section>
+
+    <!-- 4. VISTA PROGRESO Y TEMAS -->
+    <section id="view-progress" class="view">
+      <div style="display:grid; gap:16px;">
+        <div class="card">
+          <h2 style="font-size:1.6rem; margin-bottom:10px;">Tu Perfil y Maestría</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:14px;">
+            <input type="text" id="user-name-input" class="search-input" style="max-width:260px;" placeholder="Tu nombre (para tu certificado)" />
+            <button class="btn btn-soft btn-sm" onclick="saveUserName()">Guardar nombre</button>
+            <button class="btn btn-primary btn-sm" onclick="openSaveModal()">Abrir Guardar / Cargar</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-chip"><strong id="p-rank">A1</strong><span>Rango</span></div>
+            <div class="stat-chip"><strong id="p-levels">0/40</strong><span>Niveles</span></div>
+            <div class="stat-chip"><strong id="p-signs">0/96</strong><span>Señas</span></div>
+            <div class="stat-chip"><strong id="p-xp">0</strong><span>XP</span></div>
+            <div class="stat-chip"><strong id="p-streak">1</strong><span>Días</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.5rem; margin-bottom:4px;">Temas del Cielo</h2>
+          <p style="margin:0; font-size:0.83rem; color:var(--text-muted);">Cambia la atmósfera en cualquier momento.</p>
+          <div class="theme-grid" id="theme-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2 style="font-size:1.5rem; margin-bottom:8px;">Sonido y Música Ambiental</h2>
+          <div class="range-row">
+            <div><strong>Música de cielo (arpa y pad etéreo)</strong><div style="font-size:0.76rem; color:var(--text-muted);">Se atenúa automáticamente en lecciones</div></div>
+            <div class="switch" id="switch-music" onclick="toggleMusic()"></div>
+          </div>
+          <div class="range-row"><span>Volumen de música</span><input type="range" id="vol-music" min="0" max="1" step="0.05" oninput="setMusicVol(this.value)" /></div>
+          <div class="range-row"><div><strong>Efectos de sonido cristalinos</strong></div><div class="switch" id="switch-sfx" onclick="toggleSfx()"></div></div>
+          <div class="range-row"><span>Volumen de efectos</span><input type="range" id="vol-sfx" min="0" max="1" step="0.05" oninput="setSfxVol(this.value)" /></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegación móvil -->
+  <nav class="mobile-nav">
+    <button class="mnav-btn active" data-view="learn" onclick="switchView('learn')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span>Aprender</span>
+    </button>
+    <button class="mnav-btn" data-view="vocab" onclick="switchView('vocab')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Vocabulario</span>
+    </button>
+    <button class="mnav-btn" data-view="practice" onclick="switchView('practice')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      <span>Práctica</span>
+    </button>
+    <button class="mnav-btn" data-view="progress" onclick="switchView('progress')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Progreso</span>
+    </button>
+  </nav>
+
+  <!-- MODAL 1: GUARDAR Y CARGAR EN 1 TOQUE -->
+  <div class="modal-backdrop" id="save-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.65rem;">Guardar y Cargar Progreso</h2>
+          <span style="font-size:0.76rem; color:var(--text-muted);">Autoguardado activo · Último: <strong id="modal-last-saved">—</strong></span>
+        </div>
+        <button class="icon-btn" onclick="closeModal('save-modal')" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="save-tabs">
+        <button class="save-tab active" data-tab="magic" onclick="switchSaveTab('magic')">Enlace Mágico</button>
+        <button class="save-tab" data-tab="code" onclick="switchSaveTab('code')">Código Corto</button>
+        <button class="save-tab" data-tab="slots" onclick="switchSaveTab('slots')">3 Ranuras</button>
+        <button class="save-tab" data-tab="file" onclick="switchSaveTab('file')">Archivo .json</button>
+      </div>
+
+      <!-- A) Enlace Mágico -->
+      <div class="save-pane active" id="pane-magic">
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-top:0;">
+          <strong>La forma más fácil:</strong> copia tu enlace personal y guárdalo en WhatsApp o Notas. Al abrirlo en cualquier dispositivo, tu progreso se cargará con 1 solo toque.
+        </p>
+        <button class="btn btn-primary" style="width:100%; margin:8px 0;" onclick="copyMagicLink()">Copiar enlace con mi progreso</button>
+        <div style="font-size:0.76rem; color:var(--text-muted); text-align:center;">Tu enlace incluye niveles, señas, XP, tema y rango.</div>
+      </div>
+
+      <!-- B) Código Corto SN- -->
+      <div class="save-pane" id="pane-code">
+        <p style="font-size:0.84rem; color:var(--text-muted); margin:0 0 6px;">Tu código corto personal:</p>
+        <div class="short-code-box" id="short-code-display">SN-0-0-0</div>
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:14px;">
+          <button class="btn btn-soft btn-sm" onclick="copyShortCode()">Copiar código</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <p style="font-size:0.84rem; font-weight:600; margin:0 0 8px;">¿Tienes un código? Cárgalo al instante:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="short-code-input" class="search-input" style="flex:1; min-width:170px;" placeholder="Pega aquí tu código SN-..." oninput="onShortCodeInput(this.value)" />
+          <button class="btn btn-primary btn-sm" onclick="pasteAndLoadCode()">Pegar y cargar al instante</button>
+        </div>
+        <div class="preview-banner" id="code-preview-banner"></div>
+      </div>
+
+      <!-- C) 3 Ranuras Locales -->
+      <div class="save-pane" id="pane-slots">
+        <p style="font-size:0.83rem; color:var(--text-muted); margin:0 0 10px;">Guarda hasta 3 perfiles o puntos de control en este dispositivo:</p>
+        <div id="slots-container"></div>
+      </div>
+
+      <!-- D) Archivo JSON -->
+      <div class="save-pane" id="pane-file">
+        <button class="btn btn-soft" style="width:100%; margin-bottom:12px;" onclick="downloadBackupJSON()">Descargar archivo de respaldo (.json)</button>
+        <label class="drop-zone" id="json-drop-zone" style="display:block;">
+          <div style="font-weight:600; font-size:0.9rem; color:var(--accent-deep);">Toca aquí o arrastra tu archivo .json</div>
+          <div style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">Se cargará automáticamente al seleccionarlo</div>
+          <input type="file" accept=".json" style="display:none;" onchange="restoreFromFile(event)" />
+        </label>
+        <div style="text-align:right; margin-top:12px;">
+          <button class="btn btn-outline btn-sm" style="color:var(--warm); border-color:var(--warm);" onclick="openResetModal()">Reiniciar todo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: BIENVENIDA DE ENLACE MÁGICO -->
+  <div class="modal-backdrop" id="magic-welcome-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:440px; text-align:center;">
+      <div id="magic-logo" style="margin-bottom:8px;"></div>
+      <h2 style="font-size:1.75rem; margin-bottom:6px;">¡Encontramos tu progreso guardado!</h2>
+      <p id="magic-preview-text" style="font-size:0.92rem; color:var(--text-muted); margin-bottom:18px;"></p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-primary" onclick="confirmMagicLoad()">Cargar mi progreso ahora</button>
+        <button class="btn btn-outline btn-sm" onclick="dismissMagicLoad()">Continuar sin cargar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LECCIÓN INTERACTIVA -->
+  <div class="modal-backdrop" id="lesson-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="lesson-header">
+        <button class="icon-btn" onclick="closeLesson()" title="Salir">✕</button>
+        <div class="progress-track"><div class="progress-fill" id="lesson-progress"></div></div>
+        <span id="lesson-step-label" style="font-size:0.76rem; font-weight:700; color:var(--text-muted);">1/8</span>
+      </div>
+      <div id="lesson-body"></div>
+      <div class="feedback-bar" id="lesson-feedback">
+        <div class="feedback-text" id="feedback-text"></div>
+        <button class="btn btn-primary btn-sm" onclick="nextExercise()">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: DETALLE DE SEÑA -->
+  <div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="detail-body"></div>
+  </div>
+
+  <!-- MODAL 5: REINICIAR -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:390px; text-align:center;">
+      <h2 style="font-size:1.5rem; margin-bottom:8px;">¿Reiniciar todo el progreso?</h2>
+      <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:16px;">Se borrarán tus niveles, señas y XP en este navegador.</p>
+      <div style="display:flex; gap:10px; justify-content:center;">
+        <button class="btn btn-outline btn-sm" onclick="closeModal('reset-modal')">Cancelar</button>
+        <button class="btn btn-primary btn-sm" style="background:var(--warm);" onclick="confirmResetProgress()">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+     * 1. LOGO SVG PERSONALIZADO (SEÑA DE AMOR 🤟 CON HALO CELESTE)
+     * ========================================================================= */
+    function renderLoveLogoSVG(size = 42) {
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="loveHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="36" fill="url(#loveHalo)"/>
+          <circle cx="40" cy="40" r="29" stroke="var(--accent)" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <path d="M62 18L63.5 21.5L67 23L63.5 24.5L62 28L60.5 24.5L57 23L60.5 21.5Z" fill="var(--accent)" opacity="0.85"/>
+          <circle cx="19" cy="24" r="2" fill="var(--accent)" opacity="0.65"/>
+          <g stroke="var(--hand-stroke)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="var(--hand-fill)">
+            <path d="M31 64 V54 C26 51 23 45 21 38 L17 34 C15.5 32.5 16.5 29.5 19 30.5 L27 36 V20 C27 17.5 31 17.5 31 20 V36 H35 V33 C35 30.5 39 30.5 39 33 V37 H43 V34 C43 31.5 47 31.5 47 34 V38 H49 V23 C49 20.5 53 20.5 53 23 V46 C53 53 48 58 45 60 V64 Z"/>
+            <path d="M35 39 C36 42 39 42 40 39" fill="none"/>
+            <path d="M41 40 C42 43 45 43 46 40" fill="none"/>
+            <path d="M39 48.5 C39 47.2 37.3 46.8 36.8 47.9 C36.3 46.8 34.6 47.2 34.6 48.5 C34.6 50 36.8 51.3 36.8 51.3 C36.8 51.3 39 50 39 48.5 Z" fill="var(--accent)" stroke="none" opacity="0.82"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    /* =========================================================================
+     * 2. CATÁLOGO COMPLETO: 5 RANGOS, 12 UNIDADES, 96 SEÑAS, 40 NIVELES
+     * ========================================================================= */
+    const RANKS = [
+      { id: 0, code: 'A1', name: 'Principiante', sky: 'Cielo de Mañana', units: [1, 2, 3], examLevel: 10 },
+      { id: 1, code: 'A2', name: 'Elemental', sky: 'Brisa Clara', units: [4, 5, 6], examLevel: 20 },
+      { id: 2, code: 'B1', name: 'Intermedio', sky: 'Horizonte Azul', units: [7, 8, 9], examLevel: 30 },
+      { id: 3, code: 'B2', name: 'Avanzado', sky: 'Cielo Alto', units: [10, 11], examLevel: null },
+      { id: 4, code: 'C1–C2', name: 'Experto', sky: 'Cénit Celestial', units: [12], examLevel: 40 }
+    ];
+
+    const UNIT_META = [
+      { id: 1, rank: 0, title: 'Saludos y Cortesía', desc: 'Primeros encuentros amables del día a día' },
+      { id: 2, rank: 0, title: 'Familia y Vínculos', desc: 'Tu círculo cercano, afecto y personas' },
+      { id: 3, rank: 0, title: 'Hogar y Rutina Diaria', desc: 'Acciones esenciales en casa y estudio' },
+      { id: 4, rank: 1, title: 'Emociones y Sentimientos', desc: 'Expresa cómo te sientes con claridad' },
+      { id: 5, rank: 1, title: 'Tiempo y Calendario', desc: 'Coordina momentos, días y horarios' },
+      { id: 6, rank: 1, title: 'Lugares y Ciudad', desc: 'Desplázate y ubícate en tu entorno' },
+      { id: 7, rank: 2, title: 'Conversación y Preguntas', desc: 'Dialoga, pregunta y confirma comprensión' },
+      { id: 8, rank: 2, title: 'Salud y Bienestar', desc: 'Comunica síntomas, calma y emergencias' },
+      { id: 9, rank: 2, title: 'Compras, Comida y Café', desc: 'Pide, pregunta precios y disfruta' },
+      { id: 10, rank: 3, title: 'Trabajo, Tecnología y Proyectos', desc: 'Colabora en equipo y comunica ideas' },
+      { id: 11, rank: 3, title: 'Conectores y Expresión Fluida', desc: 'Enlaza pensamientos y matices complejos' },
+      { id: 12, rank: 4, title: 'Comunidad, Empatía y Maestría', desc: 'Cultura, inclusión y conversaciones profundas' }
+    ];
+
+    // Formato compacto: [id, word, unitId, handPreset, anchor, motion, dual, expr, handDesc, posDesc, movDesc, example]
+    const RAW_SIGNS = [
+      // Unidad 1: Saludos y Cortesía
+      ['hola','Hola',1,'open','forehead','wave',0,'smile','Mano abierta con dedos juntos','Junto a la sien','Separa suavemente hacia afuera saludando','Hola, ¿cómo estás hoy?'],
+      ['adios','Adiós',1,'open','none','lr',0,'smile','Palma abierta mirando al frente','A la altura del hombro','Mueve suavemente de lado a lado','Adiós, nos vemos pronto.'],
+      ['buenos_dias','Buenos días',1,'flat','chin','up',0,'smile','Mano plana y abierta','Desde el mentón hacia arriba','Eleva la palma como el sol al amanecer','Buenos días, familia.'],
+      ['buenas_noches','Buenas noches',1,'curved','chest','down',1,'calm','Manos suavemente curvadas','Frente al pecho','Desciende una mano sobre la otra','Buenas noches, descansa bien.'],
+      ['por_favor','Por favor',1,'flat','heart','circle',0,'smile','Palma abierta y relajada','Sobre el centro del pecho','Haz un círculo suave sobre el corazón','Un vaso de agua, por favor.'],
+      ['gracias','Gracias',1,'flat','chin','out',0,'smile','Mano plana con dedos unidos','Punta de los dedos en el mentón','Desliza hacia adelante con gratitud','Muchas gracias por tu ayuda.'],
+      ['perdon','Perdón',1,'fist','heart','circle',0,'empathy','Puño cerrado con pulgar al costado','Sobre el pecho','Gira en un pequeño círculo sincero','Perdón por la demora.'],
+      ['mucho_gusto','Mucho gusto',1,'flat','chest','circle',1,'smile','Ambas palmas abiertas','Frente al pecho','Desliza una palma sobre la otra con calidez','Hola, mucho gusto en conocerte.'],
+
+      // Unidad 2: Familia y Vínculos
+      ['mama','Mamá',2,'open','chin','tap',0,'smile','Mano abierta con dedos separados','Pulgar apoyado en el mentón','Da dos toques suaves en el mentón','Yo quiero mucho a mi mamá.'],
+      ['papa','Papá',2,'open','forehead','tap',0,'smile','Mano abierta con dedos separados','Pulgar apoyado en la frente','Da dos toques suaves en la frente','Mi papá está en casa.'],
+      ['hermano','Hermano/a',2,'index','none','tap',1,'smile','Dedos índices extendidos','Frente al pecho','Junta ambos índices en paralelo','Mi hermano es mi mejor amigo.'],
+      ['amigo','Amigo',2,'hook','none','cross',1,'smile','Dedos índices curvados en gancho','Frente al pecho','Engancha un índice con el otro e invierte','Eres un gran amigo.'],
+      ['amor','Amor / Te amo',2,'ily','heart','pulse',0,'smile','Pulgar, índice y meñique extendidos (🤟)','Frente al corazón','Mantén con serenidad o acerca al pecho','Te envío mucho amor.'],
+      ['bebe','Bebé',2,'flat','chest','lr',1,'smile','Brazos y manos acunando','Frente al pecho','Mece suavemente de lado a lado','El bebé está durmiendo tranquilo.'],
+      ['familia','Familia',2,'pinch','chest','circle',1,'smile','Pulgar e índice unidos en círculo (F)','Frente al pecho','Traza un círculo amplio uniendo ambas manos','Mi familia es muy importante.'],
+      ['persona','Persona',2,'flat','none','down',1,'calm','Ambas palmas paralelas mirando entre sí','A los lados del pecho','Desciende verticalmente dibujando una silueta','Es una persona muy amable.'],
+
+      // Unidad 3: Hogar y Rutina Diaria
+      ['casa','Casa',3,'flat','none','down',1,'calm','Ambas manos planas','Frente al rostro y pecho','Forma un techo con las puntas y baja por los lados','Voy a mi casa ahora.'],
+      ['agua','Agua',3,'w','chin','tap',0,'calm','Tres dedos extendidos formando una W','Junto al mentón','Toca suavemente el mentón dos veces','Quiero agua, por favor.'],
+      ['comer','Comer',3,'pinch','mouth','tap',0,'calm','Yemas de los dedos agrupadas','Frente a la boca','Acerca suavemente los dedos a los labios dos veces','Vamos a comer juntos.'],
+      ['dormir','Dormir',3,'curved','face','down',0,'calm','Mano abierta frente al rostro','De la frente al mentón','Baja suavemente cerrando los dedos','Es hora de dormir.'],
+      ['bano','Baño',3,'fist','none','lr',0,'calm','Puño con pulgar entre índice y medio','A la altura del hombro','Agita suavemente de lado a lado','¿Dónde está el baño?'],
+      ['libro','Libro',3,'flat','chest','out',1,'calm','Palmas juntas frente a ti','Frente al pecho','Abre ambas palmas como las páginas de un libro','Me gusta leer un buen libro.'],
+      ['trabajar','Trabajar',3,'fist','chest','tap',1,'calm','Ambos puños cerrados','Frente al pecho','Toca la muñeca superior sobre la inferior dos veces','Hoy voy a trabajar temprano.'],
+      ['estudiar','Estudiar',3,'open','chest','pulse',1,'calm','Una palma fija y la otra moviendo dedos','Frente al pecho','Mueve los dedos frente a la palma abierta','Me gusta estudiar señas.'],
+
+      // Unidad 4: Emociones y Sentimientos
+      ['feliz','Feliz',4,'flat','heart','up',0,'smile','Palma abierta y ligera','Sobre el pecho','Eleva en pequeños arcos suaves hacia arriba','Hoy me siento muy feliz.'],
+      ['triste','Triste',4,'open','face','down',1,'sad','Manos abiertas con dedos separados','Frente al rostro','Desliza despacio hacia abajo','Si estás triste, cuenta conmigo.'],
+      ['enojado','Enojado',4,'curved','face','out',1,'angry','Dedos curvados con tensión suave','Frente al rostro','Separa hacia afuera marcando la emoción','Respira hondo si estás enojado.'],
+      ['tranquilo','Tranquilo',4,'flat','chest','down',1,'calm','Ambas palmas hacia abajo','Frente al pecho','Desciende lentamente como acariciando el aire','Todo está tranquilo aquí.'],
+      ['miedo','Miedo',4,'open','chest','lr',1,'surprise','Manos abiertas frente a ti','A los lados del pecho','Acerque y agite suavemente con expresión atenta','No tengas miedo, estoy contigo.'],
+      ['sorpresa','Sorpresa',4,'pinch','forehead','out',1,'surprise','Índice y pulgar juntos junto a los ojos','A los lados de la frente','Abre los dedos rápidamente levantando las cejas','¡Qué linda sorpresa!'],
+      ['cansado','Cansado',4,'curved','chest','down',1,'sad','Manos curvadas apoyadas en el pecho','Sobre el pecho','Deja caer ligeramente las manos y hombros','Hoy estoy un poco cansado.'],
+      ['orgulloso','Orgulloso',4,'fist','heart','up',0,'smile','Puño con pulgar hacia arriba','Sobre el centro del pecho','Desliza el pulgar hacia arriba por el pecho','Estoy muy orgulloso de ti.'],
+
+      // Unidad 5: Tiempo y Calendario
+      ['hoy','Hoy',5,'y','chest','down',1,'calm','Manos abiertas con palmas hacia arriba','Frente al pecho','Desciende dos toques suaves marcando el presente','Hoy es un día hermoso.'],
+      ['manana','Mañana',5,'fist','cheek','out',0,'smile','Pulgar apoyado en la mejilla','Al costado del rostro','Gira suavemente la mano hacia adelante','Nos vemos mañana temprano.'],
+      ['ayer','Ayer',5,'fist','cheek','wave',0,'calm','Pulgar toca la mejilla','Hacia atrás del rostro','Desplaza el pulgar suavemente hacia atrás','Ayer estudié mucho.'],
+      ['ahora','Ahora',5,'y','chest','tap',1,'calm','Palmas hacia arriba con pulgares abiertos','Frente al pecho','Un toque firme hacia abajo en el instante actual','Empecemos ahora mismo.'],
+      ['siempre','Siempre',5,'index','none','circle',0,'calm','Dedo índice extendido','Frente al hombro','Traza un círculo continuo hacia adelante','Siempre estaré aquí.'],
+      ['esperar','Esperar',5,'open','chest','pulse',1,'calm','Manos abiertas con palmas arriba','Frente al pecho','Mueve suavemente los dedos con paciencia','Por favor, esperar un momento.'],
+      ['semana','Semana',5,'index','chest','lr',1,'calm','Una palma fija y el índice de la otra','Frente al pecho','Desliza el índice a lo largo de la palma','Esta semana tengo reunión.'],
+      ['hora','Hora',5,'index','none','tap',1,'question','Dedo índice señala la muñeca','Sobre la muñeca contraria','Toca dos veces donde va el reloj','¿Qué hora es ahora?'],
+
+      // Unidad 6: Lugares y Ciudad
+      ['escuela','Escuela',6,'flat','chest','tap',1,'smile','Ambas palmas abiertas','Frente al pecho','Aplaude suavemente dos veces','Voy a la escuela por la mañana.'],
+      ['hospital','Hospital',6,'index','none','cross',0,'calm','Dedos índice y medio juntos','Sobre el brazo contrario','Dibuja una pequeña cruz en el brazo','El hospital está cerca del parque.'],
+      ['oficina','Oficina',6,'c','chest','tap',1,'calm','Manos en forma de C u O','Frente al pecho','Marca las cuatro paredes del espacio','Trabajo en la oficina hoy.'],
+      ['tienda','Tienda',6,'pinch','chest','out',1,'calm','Yemas unidas mirando hacia abajo','Frente al pecho','Balancea ambas manos hacia adelante dos veces','Voy a la tienda a comprar pan.'],
+      ['parque','Parque',6,'open','none','circle',1,'smile','Manos abiertas señalando el entorno','Espacio amplio frente a ti','Traza un círculo abierto mostrando naturaleza','Caminemos tranquilos por el parque.'],
+      ['calle','Calle',6,'flat','none','out',1,'calm','Ambas palmas paralelas','Frente al pecho','Desliza ambas manos hacia adelante en paralelo','Cruza la calle con cuidado.'],
+      ['viajar','Viajar',6,'v','none','circle',0,'smile','Dedos índice y medio curvados','Frente al pecho','Avanza en pequeños arcos circulares','Me encanta viajar y conocer lugares.'],
+      ['transporte','Transporte',6,'fist','chest','lr',1,'calm','Manos sujetando un volante imaginario','Frente al pecho','Gira suavemente como conduciendo','Tomo el transporte hacia la ciudad.'],
+
+      // Unidad 7: Conversación y Preguntas
+      ['que','¿Qué?',7,'open','chest','lr',1,'question','Palmas abiertas hacia arriba','Frente al pecho','Mueve suavemente de lado a lado con cejas fruncidas','¿Qué quieres hacer hoy?'],
+      ['quien','¿Quién?',7,'index','chin','circle',0,'question','Dedo índice cerca del mentón','Junto al mentón','Mueve el índice en pequeño círculo','¿Quién viene a la reunión?'],
+      ['donde','¿Dónde?',7,'index','none','lr',0,'question','Dedo índice erguido','Frente al hombro','Mueve el índice de lado a lado','¿Dónde está la cafetería?'],
+      ['cuando','¿Cuándo?',7,'index','none','circle',1,'question','Dos dedos índices extendidos','Frente al pecho','Rodea un índice con el otro y tócalo','¿Cuándo nos vemos?'],
+      ['por_que','¿Por qué?',7,'y','forehead','out',0,'question','Mano abierta que cambia a Y','Desde la frente','Desliza desde la frente hacia adelante','¿Por qué estás tan feliz?'],
+      ['como','¿Cómo?',7,'curved','chest','out',1,'question','Dorso de las manos juntas','Frente al pecho','Gira ambas manos abriendo las palmas hacia arriba','¿Cómo llegaste hasta aquí?'],
+      ['entender','Entender',7,'index','forehead','up',0,'smile','Puño que eleva el dedo índice','Al costado de la frente','Abre el índice hacia arriba como una idea','Sí, ahora entiendo perfecto.'],
+      ['repetir','Repetir',7,'curved','chest','tap',1,'question','Una palma fija y la otra curvada','Frente al pecho','Haz un arco y apoya las yemas en la palma','¿Puedes repetir, por favor?'],
+
+      // Unidad 8: Salud y Bienestar
+      ['dolor','Dolor',8,'index','chest','circle',1,'empathy','Ambos índices apuntándose entre sí','Frente a la zona o pecho','Gira ambos índices suavemente acercándolos','Tengo un poco de dolor hoy.'],
+      ['medico','Médico',8,'pinch','none','tap',1,'calm','Dedos agrupados sobre la muñeca','En la muñeca contraria','Toca suavemente donde se siente el pulso','Voy a consultar con el médico.'],
+      ['medicina','Medicina',8,'pinch','chest','circle',1,'calm','Dedo medio toca la palma abierta','Frente al pecho','Frota suavemente en círculo sobre la palma','Necesito tomar mi medicina.'],
+      ['ayuda','Ayuda',8,'fist','chest','up',1,'empathy','Pulgar arriba sobre la palma abierta','Frente al pecho','Eleva ambas manos juntas con firmeza','¿Necesitas ayuda? Aquí estoy.'],
+      ['enfermo','Enfermo',8,'curved','forehead','tap',1,'sad','Dedo medio toca la frente y el pecho','Frente y estómago','Toca con suavidad mostrando malestar','Me siento un poco enfermo.'],
+      ['sano','Sano',8,'flat','chest','out',1,'smile','Manos abiertas sobre el pecho','Desde el pecho hacia afuera','Avanza cerrando en puños firmes con energía','Gracias, ya estoy sano.'],
+      ['respirar','Respirar',8,'open','chest','out',1,'calm','Ambas manos abiertas sobre el pecho','Sobre el pecho','Separa y acerca lentamente al ritmo del aire','Vamos a respirar profundo.'],
+      ['emergencia','Emergencia',8,'fist','none','lr',0,'surprise','Mano cerrada con dedos tensos','A la altura del hombro','Agita con claridad de lado a lado','En una emergencia, pide ayuda.'],
+
+      // Unidad 9: Compras, Comida y Café
+      ['dinero','Dinero',9,'flat','chest','tap',1,'calm','Una palma abierta y la otra agrupada','Frente al pecho','Toca dos veces el dorso en la palma abierta','¿Tienes dinero para el transporte?'],
+      ['comprar','Comprar',9,'flat','chest','out',1,'smile','Mano sobre la palma abierta','Frente al pecho','Desliza hacia adelante ofreciendo','Quiero comprar fruta fresca.'],
+      ['pagar','Pagar',9,'index','chest','out',1,'calm','Índice apoyado en la palma abierta','Frente al pecho','Desliza el índice hacia adelante','Quiero pagar la cuenta, por favor.'],
+      ['cafe','Café',9,'fist','chest','circle',1,'smile','Dos puños uno sobre otro','Frente al pecho','Gira el puño superior como un molino','Me gustaría un café caliente.'],
+      ['pan','Pan',9,'flat','chest','down',1,'smile','Una mano quieta y la otra de canto','Frente al pecho','Desliza como cortando dos rebanadas','Un pan con café, por favor.'],
+      ['fruta','Fruta',9,'pinch','cheek','circle',0,'smile','Pulgar e índice cerca de la mejilla','En la mejilla','Gira suavemente la muñeca hacia adelante','Me gusta comer fruta cada mañana.'],
+      ['barato','Barato/Caro',9,'flat','chest','down',1,'calm','Mano desliza desde la palma hacia abajo','Frente al pecho','Baja suavemente para barato o sube para caro','Esta fruta está muy barata hoy.'],
+      ['cuenta','Cuenta',9,'index','chest','down',1,'question','Índice escribe sobre la palma abierta','Frente al pecho','Traza líneas suaves como una nota','¿Me trae la cuenta, por favor?'],
+
+      // Unidad 10: Trabajo, Tecnología y Proyectos
+      ['reunion','Reunión',10,'open','chest','tap',1,'calm','Manos abiertas con dedos curvados','Frente al pecho','Une las puntas de los dedos formando un grupo','Hoy tenemos reunión de equipo.'],
+      ['computadora','Computadora',10,'c','none','circle',1,'calm','Mano en forma de C','Frente al hombro o brazo','Traza un círculo suave representando el equipo','Trabajo en mi computadora.'],
+      ['telefono','Teléfono',10,'y','cheek','pulse',0,'smile','Pulgar y meñique extendidos (Y)','Junto a la oreja y mejilla','Mantén el gesto clásico de llamada','Te llamo por teléfono mañana.'],
+      ['mensaje','Mensaje',10,'pinch','chest','out',1,'smile','Dedos agrupados desde los labios/pecho','Frente al pecho','Envía suavemente hacia adelante','Te envié un mensaje importante.'],
+      ['equipo','Equipo',10,'fist','chest','circle',1,'smile','Ambas manos formando la letra T/puño','Frente al pecho','Traza un círculo uniendo a todo el grupo','Somos un gran equipo.'],
+      ['idea','Idea',10,'ily','forehead','up',0,'smile','Meñique cerca de la frente','Al costado de la frente','Eleva trazando un pequeño arco luminoso','Tengo una gran idea para el proyecto.'],
+      ['objetivo','Objetivo',10,'index','none','out',1,'smile','Un índice apunta hacia el otro en lo alto','Frente a ti','Acerca el índice hasta alcanzar la meta','Nuestro objetivo es aprender juntos.'],
+      ['aprender','Aprender',10,'pinch','forehead','up',1,'smile','Toma conocimiento de la palma abierta','De la palma a la frente','Eleva los dedos agrupados hacia la frente','Me encanta aprender cada día.'],
+
+      // Unidad 11: Conectores y Expresión Fluida
+      ['porque','Porque',11,'index','forehead','out',0,'calm','Índice en la frente que se cierra en A','Desde la frente','Desliza hacia afuera con claridad','Estudio porque quiero comunicarme mejor.'],
+      ['pero','Pero',11,'index','chest','out',1,'calm','Ambos índices cruzados','Frente al pecho','Separa ambos índices hacia los lados','Es difícil, pero es posible.'],
+      ['tambien','También',11,'index','chest','tap',1,'smile','Ambos índices paralelos','Frente al pecho','Junta ambos dedos al mismo nivel','Yo también quiero aprender señas.'],
+      ['antes','Antes',11,'flat','chest','wave',1,'calm','Una palma fija y la otra se acerca a ti','Frente al pecho','Desplaza la mano posterior hacia tu pecho','Antes de salir, respira hondo.'],
+      ['despues','Después',11,'flat','chest','out',1,'calm','Palmas en ángulo','Frente al pecho','Desliza la mano hacia adelante en el tiempo','Después de la reunión vamos al café.'],
+      ['importante','Importante',11,'pinch','chest','up',1,'empathy','Dedos en círculo (F) con ambas manos','Desde abajo hacia el pecho','Eleva en arco hasta unirlas arriba','Tu voz y tus señas son importantes.'],
+      ['diferente','Diferente',11,'index','chest','out',1,'calm','Índices cruzados frente a ti','Frente al pecho','Separa con amplitud hacia afuera','Cada cultura es diferente y valiosa.'],
+      ['posible','Posible',11,'fist','chest','down',1,'smile','Ambos puños cerrados','Frente al pecho','Asiente suavemente dos veces con ambas muñecas','Con constancia todo es posible.'],
+
+      // Unidad 12: Comunidad, Empatía y Maestría
+      ['comunidad','Comunidad',12,'open','chest','circle',1,'smile','Manos abiertas entrelazando el espacio','Frente al pecho','Traza un círculo amplio de unión','La comunidad sorda nos enseña mucho.'],
+      ['inclusion','Inclusión',12,'c','chest','tap',1,'empathy','Una mano en C y la otra entra suavemente','Frente al pecho','Acoge la mano dentro del círculo protector','Construimos inclusión cada día.'],
+      ['respeto','Respeto',12,'v','forehead','out',0,'empathy','Dedos en R/V desde la frente','Desde la frente hacia adelante','Desliza en una reverencia serena','El respeto abre todos los puentes.'],
+      ['cultura','Cultura',12,'c','chest','circle',1,'smile','Mano en C rodeando el índice firme','Frente al pecho','Rodea el eje central mostrando identidad','Admiro la riqueza de esta cultura.'],
+      ['interpretar','Interpretar',12,'pinch','chest','cross',1,'calm','Dedos en F alternando posición','Frente al pecho','Alterna suavemente el giro de ambas manos','Interpretar conecta dos mundos.'],
+      ['libertad','Libertad',12,'fist','chest','out',1,'smile','Muñecas cruzadas sobre el pecho','Frente al pecho','Abre ambos brazos hacia afuera con amplitud','Comunicarse con libertad es un derecho.'],
+      ['futuro','Futuro',12,'flat','cheek','out',0,'smile','Palma vertical junto a la mejilla','Desde el rostro hacia adelante','Avanza en un arco luminoso hacia adelante','Construimos un futuro más humano.'],
+      ['sueno','Sueño',12,'index','forehead','up',0,'smile','Índice desde la frente que se curva','Desde la frente hacia arriba','Sube suavemente como una nube en el cielo','Mi sueño es conversar con fluidez.']
+    ];
+
+    const SIGNS = RAW_SIGNS.map((r, idx) => {
+      const u = UNIT_META.find(x => x.id === r[2]);
+      const rk = RANKS[u.rank];
+      return {
+        idx, id: r[0], word: r[1], unitId: r[2], unitTitle: u.title, rankId: u.rank, rankName: rk.name,
+        handshape: r[8], position: r[9], movement: r[10], example: r[11],
+        expression: r[7] === 'question' ? 'Cejas levantadas o fruncidas en pregunta' :
+                    r[7] === 'smile' ? 'Sonrisa amable y contacto visual' :
+                    r[7] === 'empathy' ? 'Expresión cálida y empática' :
+                    r[7] === 'sad' ? 'Expresión suave de melancolía' :
+                    r[7] === 'angry' ? 'Ceño marcado con claridad' :
+                    r[7] === 'surprise' ? 'Ojos abiertos y cejas elevadas' : 'Rostro sereno y natural',
+        svg: { preset: r[3], anchor: r[4], motion: r[5], dual: !!r[6], expr: r[7] }
+      };
+    });
+
+    const SIGNS_MAP = {};
+    SIGNS.forEach(s => { SIGNS_MAP[s.id] = s; });
+
+    // Construcción automática de los 40 Niveles (36 de unidad + 4 Desafíos de Rango)
+    const ALL_LEVELS = [];
+    let lvlNum = 1;
+    UNIT_META.forEach(u => {
+      const uSigns = SIGNS.filter(s => s.unitId === u.id).map(s => s.id);
+      ALL_LEVELS.push({ id: lvlNum++, unitId: u.id, rankId: u.rank, title: `${u.title} I`, subtitle: 'Primeras 4 señas', signs: uSigns.slice(0, 4), isExam: false });
+      ALL_LEVELS.push({ id: lvlNum++, unitId: u.id, rankId: u.rank, title: `${u.title} II`, subtitle: 'Siguientes 4 señas', signs: uSigns.slice(4, 8), isExam: false });
+      ALL_LEVELS.push({ id: lvlNum++, unitId: u.id, rankId: u.rank, title: `Práctica: ${u.title}`, subtitle: 'Integración y frases', signs: uSigns, isExam: false, isReview: true });
+
+      // Insertar Desafíos de Rango en Niveles 10, 20, 30 y 40
+      if (u.id === 3)  ALL_LEVELS.push({ id: lvlNum++, unitId: 3, rankId: 0, title: 'Desafío Principiante', subtitle: 'Repaso integrador Unidades 1–3', signs: SIGNS.filter(s => s.rankId === 0).map(s => s.id), isExam: true });
+      if (u.id === 6)  ALL_LEVELS.push({ id: lvlNum++, unitId: 6, rankId: 1, title: 'Desafío Elemental', subtitle: 'Repaso integrador Unidades 4–6', signs: SIGNS.filter(s => s.rankId === 1).map(s => s.id), isExam: true });
+      if (u.id === 9)  ALL_LEVELS.push({ id: lvlNum++, unitId: 9, rankId: 2, title: 'Desafío Intermedio', subtitle: 'Repaso integrador Unidades 7–9', signs: SIGNS.filter(s => s.rankId === 2).map(s => s.id), isExam: true });
+      if (u.id === 12) ALL_LEVELS.push({ id: lvlNum++, unitId: 12, rankId: 4, title: 'Gran Certificación Experto', subtitle: 'Diálogos fluidos y diploma final', signs: SIGNS.filter(s => s.rankId >= 3).map(s => s.id), isExam: true, isFinalCert: true });
+    });
+
+    /* =========================================================================
+     * 3. RENDERIZADOR SVG DE SEÑAS (10+ POSTURAS, REFERENCIAS Y EXPRESIÓN)
+     * ========================================================================= */
+    const HAND_PRESETS = {
+      open:   ['up','up','up','up','up'],
+      flat:   ['out','up','up','up','up'],
+      fist:   ['bent','bent','bent','bent','bent'],
+      index:  ['bent','up','bent','bent','bent'],
+      pinch:  ['half','half','half','bent','bent'],
+      c:      ['half','half','half','half','half'],
+      curved: ['half','half','half','half','half'],
+      v:      ['bent','up','out','bent','bent'],
+      l:      ['out','up','bent','bent','bent'],
+      ily:    ['out','up','bent','bent','up'],
+      w:      ['bent','up','up','up','bent'],
+      y:      ['out','bent','bent','bent','up'],
+      hook:   ['bent','half','bent','bent','bent']
+    };
+
+    let globalAnimSpeed = 'normal'; // slow | normal | fluid
+
+    function renderSignSVG(signId, { animated = true, size = 120, speed = null } = {}) {
+      const s = SIGNS_MAP[signId];
+      if (!s) return '';
+      const cfg = s.svg;
+      const fingers = HAND_PRESETS[cfg.preset] || HAND_PRESETS.open;
+      const sp = speed || globalAnimSpeed;
+      const animClass = animated ? `anim-${cfg.motion || 'pulse'}` : '';
+
+      function drawHand(fArr, tx = 0, ty = 0, sc = 1, flip = false) {
+        const [th, idx, mid, rng, pnk] = fArr;
+        const fPath = (x, st, len) => {
+          if (st === 'up')   return `<path d="M${x} 58 V${58-len} C${x} ${54-len} ${x+7} ${54-len} ${x+7} ${58-len} V58"/>`;
+          if (st === 'half') return `<path d="M${x} 58 V${58-len*0.54} C${x} ${54-len*0.54} ${x+7} ${54-len*0.54} ${x+7} ${58-len*0.54} V58"/>`;
+          if (st === 'out')  return `<path d="M${x} 58 L${x+5} ${58-len} C${x+6} ${54-len} ${x+12} ${55-len} ${x+11} ${59-len} L${x+7} 58"/>`;
+          return `<rect x="${x}" y="53" width="7" height="10" rx="3.5"/>`;
+        };
+        const thumb =
+          th === 'up'   ? `<path d="M41 72 L30 58 C28 55 32 51 35 54 L43 63"/>` :
+          th === 'out'  ? `<path d="M41 72 L24 65 C21 63 23 58 27 59 L42 65"/>` :
+          th === 'half' ? `<path d="M41 70 L33 65 C31 63 33 59 36 60 L43 64"/>` :
+                          `<path d="M42 69 C45 64 52 64 54 68 C55 71 50 74 44 73"/>`;
+
+        const tr = `translate(${tx} ${ty}) translate(60 60) scale(${flip ? -sc : sc} ${sc}) translate(-60 -60)`;
+        return `
+          <g transform="${tr}" stroke="var(--hand-stroke)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="var(--hand-fill)">
+            ${fPath(43, idx, 28)}${fPath(51, mid, 31)}${fPath(59, rng, 28)}${fPath(67, pnk, 22)}
+            <path d="M41 58 H74 V74 C74 83 67 89 58 89 H52 C44 89 41 82 41 74 Z"/>
+            ${thumb}
+          </g>`;
+      }
+
+      let anchorSVG = '';
+      if (['face','chin','forehead','mouth','cheek'].includes(cfg.anchor)) {
+        anchorSVG = `<g stroke="var(--accent)" stroke-opacity="0.35" stroke-width="1.5" fill="none">
+          <circle cx="60" cy="35" r="18" stroke-dasharray="3 3"/>
+          ${cfg.anchor === 'forehead' ? '<circle cx="60" cy="23" r="3" fill="var(--accent)" opacity="0.65"/>' : ''}
+          ${cfg.anchor === 'chin' ? '<circle cx="60" cy="53" r="3" fill="var(--accent)" opacity="0.65"/>' : ''}
+          ${cfg.anchor === 'cheek' ? '<circle cx="46" cy="38" r="3" fill="var(--accent)" opacity="0.65"/>' : ''}
+          ${cfg.anchor === 'mouth' ? '<path d="M55 42 Q60 46 65 42" stroke="var(--accent)" stroke-width="1.8"/>' : ''}
+        </g>`;
+      } else if (cfg.anchor === 'chest' || cfg.anchor === 'heart') {
+        anchorSVG = `<path d="M30 98 Q60 76 90 98" stroke="var(--accent)" stroke-opacity="0.34" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>`
+          + (cfg.anchor === 'heart' ? '<path d="M62 84 C62 82.4 60 82 59.4 83.2 C58.8 82 56.8 82.4 56.8 84 C56.8 86 59.4 87.5 59.4 87.5 C59.4 87.5 62 86 62 84 Z" fill="var(--accent)" opacity="0.6"/>' : '');
+      }
+
+      let motionSVG = '';
+      if (cfg.motion === 'wave' || cfg.motion === 'lr') motionSVG = `<path d="M22 30 Q30 22 38 26 M82 26 Q90 22 98 30" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>`;
+      else if (cfg.motion === 'up') motionSVG = `<path d="M94 68 V36 M88 42 L94 35 L100 42" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85"/>`;
+      else if (cfg.motion === 'down') motionSVG = `<path d="M94 36 V68 M88 62 L94 69 L100 62" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85"/>`;
+      else if (cfg.motion === 'circle') motionSVG = `<path d="M89 46 A28 28 0 1 1 78 23" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4 4" fill="none" opacity="0.75"/><path d="M74 20 L79 24 L73 27" stroke="var(--accent)" stroke-width="1.8" fill="none"/>`;
+      else if (cfg.motion === 'out') motionSVG = `<path d="M84 32 L98 20 M91 20 H98 V27" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85"/>`;
+      else if (cfg.motion === 'tap' || cfg.motion === 'cross') motionSVG = `<circle cx="60" cy="60" r="36" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="3 5" fill="none" opacity="0.55"/>`;
+
+      const exprIcon = cfg.expr === 'question' ? '?' : cfg.expr === 'smile' ? '◡' : cfg.expr === 'empathy' ? '♡' : '';
+      const exprBadge = exprIcon ? `<text x="16" y="25" font-size="14" font-weight="700" fill="var(--accent-deep)" opacity="0.7">${exprIcon}</text>` : '';
+
+      const hands = cfg.dual
+        ? drawHand(fingers, -15, 6, 0.78, false) + drawHand(fingers, 15, 6, 0.78, true)
+        : drawHand(fingers, 0, 4, 0.94, false);
+
+      return `
+        <svg class="sign-svg speed-${sp}" width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Seña ${s.word}">
+          <circle cx="60" cy="60" r="52" fill="var(--accent-soft)" opacity="0.28"/>
+          ${anchorSVG}${motionSVG}
+          <g class="${animClass}">${hands}</g>
+          ${exprBadge}
+        </svg>
+      `;
+    }
+
+    function renderSpeedBar(onChangeFnName = 'setGlobalSpeed') {
+      return `
+        <div class="speed-bar" role="group" aria-label="Velocidad de animación">
+          ${[['slow','Lento'],['normal','Normal'],['fluid','Fluido']].map(([k, lbl]) => `
+            <button class="speed-btn ${globalAnimSpeed === k ? 'active' : ''}" onclick="${onChangeFnName}('${k}')">${lbl}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function setGlobalSpeed(sp) {
+      globalAnimSpeed = sp;
+      document.querySelectorAll('.sign-svg').forEach(el => {
+        el.classList.remove('speed-slow', 'speed-normal', 'speed-fluid');
+        el.classList.add('speed-' + sp);
+      });
+      document.querySelectorAll('.speed-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent.toLowerCase().startsWith(sp === 'slow' ? 'len' : sp === 'fluid' ? 'flu' : 'nor'));
+      });
+      SoundEngine.sfx('click');
+    }
+
+    /* =========================================================================
+     * 4. MOTOR DE AUDIO ESTILO GENSHIN IMPACT (WEB AUDIO API)
+     * ========================================================================= */
+    const SoundEngine = (() => {
+      let ctx = null, masterMusic = null, masterSfx = null, delayNode = null;
+      let isPlayingMusic = false, musicTimer = null, chordStep = 0;
+
+      const CHORDS = [
+        [349.23, 440.00, 523.25, 659.25], // Fmaj7
+        [392.00, 493.88, 587.33, 659.25], // G6
+        [329.63, 392.00, 493.88, 587.33], // Em7
+        [220.00, 329.63, 392.00, 493.88], // Am9
+        [261.63, 329.63, 392.00, 493.88]  // Cmaj9
+      ];
+      const CHIMES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+
+      function init() {
+        if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+
+        masterMusic = ctx.createGain();
+        masterMusic.gain.value = state.audio.musicVol * 0.44;
+        masterSfx = ctx.createGain();
+        masterSfx.gain.value = state.audio.sfxVol;
+
+        delayNode = ctx.createDelay(1.0);
+        delayNode.delayTime.value = 0.38;
+        const fb = ctx.createGain(); fb.gain.value = 0.30;
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2100;
+
+        delayNode.connect(lp); lp.connect(fb); fb.connect(delayNode); lp.connect(masterMusic);
+        masterMusic.connect(ctx.destination);
+        masterSfx.connect(ctx.destination);
+      }
+
+      function harp(freq, off = 0, dur = 2.7, vol = 0.11) {
+        if (!ctx || !masterMusic) return;
+        const t = ctx.currentTime + off;
+        const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+        o1.type = 'sine'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(freq, t); o2.frequency.setValueAtTime(freq * 2, t);
+        g2.gain.value = 0.07;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.045);
+        g.gain.exponentialRampToValueAtTime(0.0007, t + dur);
+        o1.connect(g); o2.connect(g2); g2.connect(g);
+        g.connect(masterMusic); g.connect(delayNode);
+        o1.start(t); o2.start(t); o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+      }
+
+      function pad(freqs) {
+        if (!ctx || !masterMusic) return;
+        const t = ctx.currentTime;
+        freqs.slice(0, 3).forEach(f => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(f * 0.5, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(0.032, t + 1.4);
+          g.gain.linearRampToValueAtTime(0.0001, t + 4.4);
+          o.connect(g); g.connect(masterMusic);
+          o.start(t); o.stop(t + 4.5);
+        });
+      }
+
+      function bar() {
+        if (!isPlayingMusic || !ctx) return;
+        const ch = CHORDS[chordStep % CHORDS.length];
+        pad(ch);
+        ch.forEach((f, i) => harp(f, i * 0.42, 2.8, 0.105));
+        harp(CHIMES[(chordStep * 2 + (chordStep % 3)) % CHIMES.length], 1.95, 3.2, 0.08);
+        chordStep++;
+      }
+
+      function startMusic() { init(); if (!ctx || isPlayingMusic) return; isPlayingMusic = true; bar(); musicTimer = setInterval(bar, 4200); }
+      function stopMusic() { isPlayingMusic = false; if (musicTimer) { clearInterval(musicTimer); musicTimer = null; } }
+      function setDucked(d) { if (ctx && masterMusic) masterMusic.gain.setTargetAtTime(state.audio.musicVol * (d ? 0.15 : 0.44), ctx.currentTime, 0.3); }
+      function updateVolumes() {
+        if (!ctx) return;
+        if (masterMusic) masterMusic.gain.setTargetAtTime(state.audio.musicVol * 0.44, ctx.currentTime, 0.1);
+        if (masterSfx) masterSfx.gain.setTargetAtTime(state.audio.sfxVol, ctx.currentTime, 0.1);
+      }
+
+      function sfx(type, step = 0) {
+        if (!state.audio.sfxOn) return;
+        init(); if (!ctx || !masterSfx) return;
+        const t = ctx.currentTime;
+        const tone = (f, s, d, v = 0.13, w = 'sine') => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = w; o.frequency.setValueAtTime(f, t + s);
+          g.gain.setValueAtTime(0.0001, t + s);
+          g.gain.linearRampToValueAtTime(v, t + s + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + s + d);
+          o.connect(g); g.connect(masterSfx);
+          o.start(t + s); o.stop(t + s + d + 0.03);
+        };
+        if (type === 'click') tone(760, 0, 0.10, 0.065);
+        else if (type === 'correct') { tone(523.25, 0, 0.34, 0.12); tone(659.25, 0.07, 0.42, 0.12); tone(783.99, 0.14, 0.55, 0.11); }
+        else if (type === 'wrong') { tone(246.94, 0, 0.26, 0.11, 'triangle'); tone(220.00, 0.09, 0.30, 0.09, 'sine'); }
+        else if (type === 'match') { const sc = [523.25, 587.33, 659.25, 783.99, 880]; tone(sc[step % sc.length], 0, 0.38, 0.12); }
+        else if (type === 'complete') { [523.25, 659.25, 783.99, 1046.50, 1318.51].forEach((f, i) => tone(f, i * 0.085, 0.9, 0.12)); }
+      }
+
+      return { startMusic, stopMusic, setDucked, updateVolumes, sfx };
+    })();
+
+    /* =========================================================================
+     * 5. ESTADO, CÓDIGO CORTO (SN-), ENLACE MÁGICO Y 3 RANURAS LOCALES
+     * ========================================================================= */
+    const STORAGE_KEY = 'senales_v2_state';
+    const SLOTS_KEY = 'senales_v2_slots';
+    const THEME_LIST = ['cielo', 'alba', 'menta', 'lavanda', 'noche'];
+
+    const DEFAULT_STATE = {
+      userName: '', theme: 'cielo', lastLightTheme: 'cielo', freeExplore: false,
+      completedLevels: [], learnedSigns: [], xp: 0, streak: 1,
+      lastVisit: new Date().toDateString(), lastSaved: '',
+      audio: { musicOn: false, sfxOn: true, musicVol: 0.6, sfxVol: 0.7 }
+    };
+
+    let state = loadState();
+    let activeRankTab = 0;
+    let pendingMagicState = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const m = { ...structuredClone(DEFAULT_STATE), ...parsed, audio: { ...DEFAULT_STATE.audio, ...(parsed.audio || {}) } };
+        const today = new Date().toDateString();
+        if (m.lastVisit !== today) { m.streak = (m.streak || 1) + 1; m.lastVisit = today; }
+        return m;
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    function saveState(toastMsg = null) {
+      state.lastSaved = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      const dot = document.getElementById('header-saved-dot');
+      if (dot) { dot.textContent = '✓'; }
+      const mEl = document.getElementById('modal-last-saved');
+      if (mEl) mEl.textContent = state.lastSaved;
+      if (toastMsg) showToast(toastMsg);
+    }
+
+    function computeRankInfo(completedLevels = state.completedLevels) {
+      const c = completedLevels.length;
+      if (completedLevels.includes(40) || c >= 37) return RANKS[4];
+      if (c >= 30) return RANKS[3];
+      if (c >= 20) return RANKS[2];
+      if (c >= 10) return RANKS[1];
+      return RANKS[0];
+    }
+
+    // Codificador ultra-compacto: SN-<lvlMaskB36>-<xpB36>-<metaB36>
+    function encodeShortCode(st = state) {
+      let mask = 0n;
+      (st.completedLevels || []).forEach(id => {
+        if (id >= 1 && id <= 40) mask |= (1n << BigInt(id - 1));
+      });
+      const p1 = mask.toString(36).toUpperCase();
+      const p2 = Math.max(0, st.xp || 0).toString(36).toUpperCase();
+      const thIdx = Math.max(0, THEME_LIST.indexOf(st.theme || 'cielo'));
+      const meta = ((st.streak || 1) * 10 + thIdx).toString(36).toUpperCase();
+      return `SN-${p1}-${p2}-${meta}`;
+    }
+
+    function decodeShortCode(raw) {
+      const clean = (raw || '').trim().toUpperCase();
+      const m = clean.match(/^SN-([0-9A-Z]+)-([0-9A-Z]+)-([0-9A-Z]+)$/);
+      if (!m) return null;
+      try {
+        // Parse BigInt base36
+        let mask = 0n;
+        for (const ch of m[1]) {
+          const d = parseInt(ch, 36);
+          if (isNaN(d)) return null;
+          mask = mask * 36n + BigInt(d);
+        }
+        const completedLevels = [];
+        const learnedSet = new Set();
+        for (let i = 1; i <= 40; i++) {
+          if ((mask & (1n << BigInt(i - 1))) !== 0n) {
+            completedLevels.push(i);
+            const lvl = ALL_LEVELS.find(l => l.id === i);
+            if (lvl) lvl.signs.forEach(s => learnedSet.add(s));
+          }
+        }
+        const xp = parseInt(m[2], 36) || 0;
+        const metaNum = parseInt(m[3], 36) || 10;
+        const thIdx = metaNum % 10;
+        const streak = Math.max(1, Math.floor(metaNum / 10));
+        return {
+          completedLevels,
+          learnedSigns: [...learnedSet],
+          xp, streak,
+          theme: THEME_LIST[thIdx] || 'cielo'
+        };
+      } catch (e) { return null; }
+    }
+
+    function applyRestoredData(data) {
+      state.completedLevels = data.completedLevels || [];
+      state.learnedSigns = data.learnedSigns || [];
+      state.xp = data.xp || 0;
+      state.streak = data.streak || 1;
+      if (data.userName !== undefined) state.userName = data.userName;
+      if (data.theme) applyTheme(data.theme);
+      saveState();
+      renderLearnPath();
+      renderVocab();
+      renderProgressView();
+      SoundEngine.sfx('complete');
+      showToast('¡Progreso restaurado con éxito!');
+    }
+
+    function openSaveModal(tab = 'magic') {
+      SoundEngine.sfx('click');
+      document.getElementById('modal-last-saved').textContent = state.lastSaved || 'Ahora';
+      document.getElementById('short-code-display').textContent = encodeShortCode(state);
+      document.getElementById('short-code-input').value = '';
+      document.getElementById('code-preview-banner').classList.remove('show');
+      renderSlots();
+      switchSaveTab(tab);
+      document.getElementById('save-modal').classList.add('open');
+    }
+
+    function switchSaveTab(tab) {
+      document.querySelectorAll('.save-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.save-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tab));
+    }
+
+    function copyTextSafe(txt, okMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        SoundEngine.sfx('correct'); showToast(okMsg);
+      } catch (e) { showToast('No se pudo copiar automáticamente'); }
+    }
+
+    function copyMagicLink() {
+      const code = encodeShortCode(state);
+      const url = `${window.location.origin}${window.location.pathname}#progreso=${code}`;
+      copyTextSafe(url, 'Enlace Mágico copiado — guárdalo en WhatsApp o Notas');
+    }
+
+    function copyShortCode() {
+      copyTextSafe(encodeShortCode(state), 'Código corto copiado al portapapeles');
+    }
+
+    async function pasteAndLoadCode() {
+      const input = document.getElementById('short-code-input');
+      let txt = input.value.trim();
+      if (!txt && navigator.clipboard && navigator.clipboard.readText) {
+        try { txt = (await navigator.clipboard.readText()).trim(); input.value = txt; }
+        catch (e) { input.focus(); showToast('Pega tu código en el recuadro'); return; }
+      }
+      if (!txt) { input.focus(); showToast('Pega tu código SN- en el recuadro'); return; }
+      const decoded = decodeShortCode(txt);
+      if (!decoded) { SoundEngine.sfx('wrong'); showToast('Código no reconocido. Debe empezar con SN-'); return; }
+      applyRestoredData(decoded);
+      closeModal('save-modal');
+    }
+
+    function onShortCodeInput(val) {
+      const banner = document.getElementById('code-preview-banner');
+      const dec = decodeShortCode(val);
+      if (!dec) { banner.classList.remove('show'); return; }
+      const rk = computeRankInfo(dec.completedLevels);
+      banner.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span><strong>Código válido:</strong> Rango ${rk.name} (${rk.code}) · ${dec.completedLevels.length}/40 niveles · ${dec.learnedSigns.length} señas</span>
+          <button class="btn btn-primary btn-sm" onclick="pasteAndLoadCode()">Cargar ahora</button>
+        </div>`;
+      banner.classList.add('show');
+    }
+
+    // 3 Ranuras Locales
+    function getSlots() {
+      try { return JSON.parse(localStorage.getItem(SLOTS_KEY)) || [null, null, null]; }
+      catch (e) { return [null, null, null]; }
+    }
+    function renderSlots() {
+      const slots = getSlots();
+      document.getElementById('slots-container').innerHTML = [0, 1, 2].map(i => {
+        const s = slots[i];
+        const info = s
+          ? `Rango ${computeRankInfo(s.completedLevels).name} · ${s.completedLevels.length}/40 niveles · ${s.savedAt}`
+          : 'Ranura vacía';
+        return `
+          <div class="slot-card">
+            <div>
+              <strong style="font-size:0.88rem;">Ranura ${i + 1}</strong>
+              <div style="font-size:0.75rem; color:var(--text-muted);">${info}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-soft btn-sm" onclick="saveToSlot(${i})">Guardar aquí</button>
+              ${s ? `<button class="btn btn-primary btn-sm" onclick="loadFromSlot(${i})">Cargar</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+    function saveToSlot(idx) {
+      const slots = getSlots();
+      slots[idx] = { ...structuredClone(state), savedAt: new Date().toLocaleDateString('es-PE') + ' ' + new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' }) };
+      localStorage.setItem(SLOTS_KEY, JSON.stringify(slots));
+      SoundEngine.sfx('correct');
+      renderSlots();
+      showToast(`Guardado en Ranura ${idx + 1}`);
+    }
+    function loadFromSlot(idx) {
+      const s = getSlots()[idx];
+      if (!s) return;
+      applyRestoredData(s);
+      closeModal('save-modal');
+    }
+
+    // JSON Backup
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'senales-progreso.json'; a.click();
+      URL.revokeObjectURL(url);
+      SoundEngine.sfx('correct'); showToast('Archivo senales-progreso.json descargado');
+    }
+    function restoreFromFile(evt) {
+      const file = evt.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const parsed = JSON.parse(r.result);
+          applyRestoredData(parsed);
+          closeModal('save-modal');
+        } catch (e) { SoundEngine.sfx('wrong'); showToast('Archivo JSON inválido'); }
+      };
+      r.readAsText(file);
+    }
+
+    // Detección de Enlace Mágico (#progreso=SN-...)
+    function checkMagicHash() {
+      const h = window.location.hash || '';
+      if (!h.startsWith('#progreso=')) return;
+      const code = decodeURIComponent(h.replace('#progreso=', ''));
+      const dec = decodeShortCode(code);
+      if (!dec) return;
+      pendingMagicState = dec;
+      const rk = computeRankInfo(dec.completedLevels);
+      document.getElementById('magic-logo').innerHTML = renderLoveLogoSVG(72);
+      document.getElementById('magic-preview-text').innerHTML = `
+        <strong>Rango ${rk.name} (${rk.code})</strong> · ${dec.completedLevels.length}/40 niveles · ${dec.learnedSigns.length} señas aprendidas · ${dec.xp} XP
+      `;
+      document.getElementById('magic-welcome-modal').classList.add('open');
+    }
+    function confirmMagicLoad() {
+      if (pendingMagicState) applyRestoredData(pendingMagicState);
+      pendingMagicState = null;
+      history.replaceState(null, '', window.location.pathname);
+      closeModal('magic-welcome-modal');
+    }
+    function dismissMagicLoad() {
+      pendingMagicState = null;
+      history.replaceState(null, '', window.location.pathname);
+      closeModal('magic-welcome-modal');
+    }
+
+    /* =========================================================================
+     * 6. TEMAS, NAVEGACIÓN Y RUTA DE 40 NIVELES
+     * ========================================================================= */
+    const THEMES = [
+      { id: 'cielo', name: 'Cielo Sereno', color: '#BCE0FD' },
+      { id: 'alba', name: 'Alba Rosada', color: '#F8D3D8' },
+      { id: 'menta', name: 'Brisa de Menta', color: '#BFE8DC' },
+      { id: 'lavanda', name: 'Lavanda Clara', color: '#D7CEFA' },
+      { id: 'noche', name: 'Noche Estrellada', color: '#15243A' }
+    ];
+
+    function applyTheme(tid) {
+      state.theme = tid;
+      if (tid !== 'noche') state.lastLightTheme = tid;
+      if (tid === 'cielo') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', tid);
+      const ic = document.getElementById('icon-sun-moon');
+      ic.innerHTML = tid === 'noche'
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      saveState();
+      renderThemeGrid();
+    }
+    function toggleDarkMode() { SoundEngine.sfx('click'); applyTheme(state.theme === 'noche' ? (state.lastLightTheme || 'cielo') : 'noche'); }
+
+    function switchView(vid) {
+      SoundEngine.sfx('click');
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + vid).classList.add('active');
+      document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === vid));
+      if (vid === 'learn') renderLearnPath();
+      if (vid === 'vocab') renderVocab();
+      if (vid === 'progress') renderProgressView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectRankTab(rid) {
+      SoundEngine.sfx('click');
+      activeRankTab = rid;
+      renderLearnPath();
+    }
+
+    function renderLearnPath() {
+      const curRank = computeRankInfo();
+      document.getElementById('hero-greeting').textContent = state.userName ? `Hola, ${state.userName}` : 'Bienvenido a Señales';
+      document.getElementById('hero-rank-sub').textContent = `Rango actual: ${curRank.name} (${curRank.code}) · ${curRank.sky}`;
+      document.getElementById('stat-levels').textContent = `${state.completedLevels.length}/40`;
+      document.getElementById('stat-learned').textContent = `${state.learnedSigns.length}/96`;
+      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('switch-explore').classList.toggle('on', state.freeExplore);
+
+      // Render 5 Rank Tabs
+      document.getElementById('rank-nav').innerHTML = RANKS.map(rk => {
+        const rkLevels = ALL_LEVELS.filter(l => l.rankId === rk.id);
+        const doneCount = rkLevels.filter(l => state.completedLevels.includes(l.id)).length;
+        const pct = Math.round((doneCount / rkLevels.length) * 100);
+        return `
+          <button class="rank-tab ${activeRankTab === rk.id ? 'active' : ''}" onclick="selectRankTab(${rk.id})">
+            <div class="rank-tab-code">${rk.code} · ${doneCount}/${rkLevels.length}</div>
+            <div class="rank-tab-name">${rk.name}</div>
+            <div class="rank-mini-bar"><div class="rank-mini-fill" style="width:${pct}%"></div></div>
+          </button>`;
+      }).join('');
+
+      const rk = RANKS[activeRankTab];
+      document.getElementById('active-rank-title').textContent = `${rk.name} (${rk.code})`;
+      document.getElementById('active-rank-desc').textContent = `${rk.sky} · Unidades ${rk.units.join(', ')}`;
+
+      const nextLvlId = (ALL_LEVELS.find(l => !state.completedLevels.includes(l.id)) || ALL_LEVELS[39]).id;
+
+      // Render Units of Active Rank
+      const unitsHtml = rk.units.map(uid => {
+        const u = UNIT_META.find(x => x.id === uid);
+        const lvls = ALL_LEVELS.filter(l => l.unitId === uid);
+        const doneU = lvls.filter(l => state.completedLevels.includes(l.id)).length;
+
+        const nodes = lvls.map((lvl, idx) => {
+          const done = state.completedLevels.includes(lvl.id);
+          const isCur = lvl.id === nextLvlId;
+          const unlocked = state.freeExplore || done || isCur || lvl.id === 1;
+          const offset = lvl.isExam ? '' : (idx === 1 ? 'offset-right' : idx === 2 ? 'offset-left' : '');
+          const cls = `${lvl.isExam ? 'exam' : ''} ${done ? 'completed' : isCur ? 'current' : unlocked ? '' : 'locked'}`;
+          const icon = done
+            ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>'
+            : (lvl.isExam
+              ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/></svg>'
+              : (unlocked
+                ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+                : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>'));
+          return `
+            <div class="level-node-wrap ${offset}">
+              <button class="level-node ${cls}" ${unlocked ? `onclick="startLevel(${lvl.id})"` : 'disabled'}>
+                ${icon}
+                <span class="level-num">Niv. ${lvl.id}</span>
+              </button>
+              <div class="level-label">${lvl.title}</div>
+              <div class="level-sublabel">${lvl.subtitle}</div>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="unit-section">
+            <div class="unit-banner">
+              <div>
+                <div class="unit-tag">Unidad ${u.id}</div>
+                <h3 class="unit-title">${u.title}</h3>
+                <p class="unit-desc">${u.desc}</p>
+              </div>
+              <strong style="font-size:0.84rem; color:var(--accent-deep);">${doneU}/${lvls.length}</strong>
+            </div>
+            <div class="nodes-path">${nodes}</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('units-container').innerHTML = unitsHtml;
+    }
+
+    function toggleFreeExplore() {
+      SoundEngine.sfx('click');
+      state.freeExplore = !state.freeExplore;
+      saveState(); renderLearnPath();
+      showToast(state.freeExplore ? 'Exploración libre activada (40 niveles abiertos)' : 'Ruta progresiva activada');
+    }
+
+    /* =========================================================================
+     * 7. VOCABULARIO (96 SEÑAS)
+     * ========================================================================= */
+    let vRankFilter = 'all';
+    let vUnitFilter = 'all';
+
+    function renderVocabFilters() {
+      const rChips = [['all','Todos los Rangos'],['learned','Aprendidas'],['pending','Pendientes'], ...RANKS.map(r => [`r_${r.id}`, `${r.name} (${r.code})`])];
+      document.getElementById('vocab-rank-filters').innerHTML = rChips.map(([k, lbl]) => `
+        <button class="chip ${vRankFilter === k ? 'active' : ''}" onclick="vRankFilter='${k}'; vUnitFilter='all'; renderVocabFilters(); renderVocab();">${lbl}</button>
+      `).join('');
+
+      document.getElementById('vocab-unit-filters').innerHTML = [['all','Todas las Unidades'], ...UNIT_META.map(u => [`u_${u.id}`, `U${u.id}: ${u.title}`])].map(([k, lbl]) => `
+        <button class="chip ${vUnitFilter === k ? 'active' : ''}" onclick="vUnitFilter='${k}'; renderVocabFilters(); renderVocab();">${lbl}</button>
+      `).join('');
+    }
+
+    function renderVocab() {
+      const q = (document.getElementById('vocab-search').value || '').toLowerCase().trim();
+      const list = SIGNS.filter(s => {
+        if (q && !s.word.toLowerCase().includes(q) && !s.unitTitle.toLowerCase().includes(q)) return false;
+        if (vRankFilter === 'learned' && !state.learnedSigns.includes(s.id)) return false;
+        if (vRankFilter === 'pending' && state.learnedSigns.includes(s.id)) return false;
+        if (vRankFilter.startsWith('r_') && s.rankId !== parseInt(vRankFilter.slice(2))) return false;
+        if (vUnitFilter.startsWith('u_') && s.unitId !== parseInt(vUnitFilter.slice(2))) return false;
+        return true;
+      });
+      const grid = document.getElementById('vocab-grid');
+      if (!list.length) { grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No hay señas con ese filtro.</div>`; return; }
+      grid.innerHTML = list.map(s => `
+        <div class="sign-card" onclick="openSignDetail('${s.id}')">
+          <div class="sign-card-badges">${state.learnedSigns.includes(s.id) ? '<span style="color:var(--success);">✓</span>' : ''}</div>
+          ${renderSignSVG(s.id, { animated: false, size: 90 })}
+          <div class="sign-card-word">${s.word}</div>
+          <div class="sign-card-cat">${s.rankName} · U${s.unitId}</div>
+        </div>`).join('');
+    }
+
+    function openSignDetail(sid) {
+      SoundEngine.sfx('click');
+      const s = SIGNS_MAP[sid]; if (!s) return;
+      document.getElementById('detail-body').innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="ex-type-tag" style="margin:0;">${s.rankName} · ${s.unitTitle}</span>
+          <button class="icon-btn" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <h2 style="font-size:1.95rem; text-align:center; margin-bottom:10px;">${s.word}</h2>
+        <div class="svg-stage">
+          ${renderSignSVG(s.id, { animated: true, size: 148 })}
+          ${renderSpeedBar()}
+        </div>
+        <div class="guide-list">
+          <div class="guide-row"><strong>Forma de la mano:</strong> ${s.handshape}</div>
+          <div class="guide-row"><strong>Ubicación:</strong> ${s.position}</div>
+          <div class="guide-row"><strong>Movimiento:</strong> ${s.movement}</div>
+          <div class="guide-row"><strong>Expresión facial:</strong> ${s.expression}</div>
+          <div class="guide-row"><strong>Uso cotidiano:</strong> “${s.example}”</div>
+        </div>
+        <div style="text-align:center;">
+          <button class="btn btn-primary btn-sm" onclick="closeModal('detail-modal'); startSingleSignPractice('${s.id}')">Practicar esta seña</button>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.add('open');
+    }
+
+    /* =========================================================================
+     * 8. MOTOR DE LECCIONES (8 TIPOS DE INTERACCIÓN, SIN VIDAS)
+     * ========================================================================= */
+    let currentLesson = null;
+    let seqTimer = null;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    function getDistractors(correctId, n = 3) {
+      return shuffle(SIGNS.filter(s => s.id !== correctId)).slice(0, n).map(s => s.id);
+    }
+
+    function startLevel(levelId) {
+      SoundEngine.sfx('click');
+      const lvl = ALL_LEVELS.find(l => l.id === levelId); if (!lvl) return;
+      const pool = shuffle(lvl.signs);
+      const q = [];
+
+      if (!lvl.isExam && !lvl.isReview) {
+        // Nivel de aprendizaje: descubrimiento + ejercicios variados
+        pool.slice(0, 2).forEach(sid => q.push({ type: 'intro', signId: sid }));
+        pool.slice(0, 2).forEach(sid => q.push({ type: 'visual-to-word', signId: sid, options: shuffle([sid, ...getDistractors(sid, 3)]) }));
+        pool.slice(2, 4).forEach(sid => q.push({ type: 'word-to-visual', signId: sid, options: shuffle([sid, ...getDistractors(sid, 3)]) }));
+        // Escenario cotidiano
+        const scSign = SIGNS_MAP[pool[0]];
+        q.push({ type: 'scenario', prompt: `Situación cotidiana: “${scSign.example}”. ¿Qué seña clave expresa esta idea?`, signId: scSign.id, options: shuffle([scSign.id, ...getDistractors(scSign.id, 3)]) });
+        // Conectar pares
+        q.push({ type: 'match', pairs: pool.slice(0, 4) });
+      } else {
+        // Nivel de Integración o Desafío de Rango
+        const picked = pool.slice(0, 6);
+        q.push({ type: 'visual-to-word', signId: picked[0], options: shuffle([picked[0], ...getDistractors(picked[0], 3)]) });
+        q.push({ type: 'word-to-visual', signId: picked[1], options: shuffle([picked[1], ...getDistractors(picked[1], 3)]) });
+        const scS = SIGNS_MAP[picked[2]];
+        q.push({ type: 'scenario', prompt: `Contexto real: “${scS.example}”. Elige la seña principal.`, signId: scS.id, options: shuffle([scS.id, ...getDistractors(scS.id, 3)]) });
+        q.push({ type: 'match', pairs: picked.slice(0, 4) });
+        // Armar oración
+        const buildTokens = picked.slice(0, 3);
+        q.push({ type: 'build', prompt: `Ordena la expresión: “${buildTokens.map(id => SIGNS_MAP[id].word).join(' + ')}”`, answer: buildTokens, bank: shuffle([...buildTokens, ...getDistractors(buildTokens[0], 2).filter(x => !buildTokens.includes(x))]) });
+      }
+
+      // 7. Diálogo en secuencia (Intermedio a Experto)
+      if (lvl.rankId >= 2 && pool.length >= 2) {
+        const seq = pool.slice(0, lvl.rankId >= 4 ? 3 : 2);
+        const correctPhrase = seq.map(id => SIGNS_MAP[id].word).join(' → ');
+        const d1 = shuffle(SIGNS).slice(0, seq.length).map(s => s.word).join(' → ');
+        const d2 = shuffle(SIGNS).slice(0, seq.length).map(s => s.word).join(' → ');
+        const d3 = shuffle(SIGNS).slice(0, seq.length).map(s => s.word).join(' → ');
+        q.push({ type: 'sequence', seq, correctPhrase, options: shuffle([correctPhrase, d1, d2, d3]) });
+      }
+
+      // 8. Comprensión fluida (Avanzado y Experto)
+      if (lvl.rankId >= 3) {
+        const fl = pool[pool.length - 1];
+        q.push({ type: 'fluid', signId: fl, options: shuffle([fl, ...getDistractors(fl, 3)]) });
+      }
+
+      currentLesson = { levelId: lvl.id, title: lvl.title, isFinalCert: !!lvl.isFinalCert, signsTouched: pool.slice(0, 8), queue: q, index: 0 };
+      SoundEngine.setDucked(true);
+      document.getElementById('lesson-modal').classList.add('open');
+      renderExercise();
+    }
+
+    function startFreePractice(mode) {
+      SoundEngine.sfx('click');
+      let pool = SIGNS;
+      if (mode === 'learned') {
+        pool = SIGNS.filter(s => state.learnedSigns.includes(s.id));
+        if (pool.length < 4) { showToast('Usando señas iniciales para comenzar'); pool = SIGNS.slice(0, 12); }
+      } else if (mode === 'expert') {
+        pool = SIGNS.filter(s => s.rankId >= 3);
+      } else if (typeof mode === 'number') {
+        pool = SIGNS.filter(s => s.unitId === mode);
+      }
+      const chosen = shuffle(pool).slice(0, 6);
+      const q = [
+        { type: 'visual-to-word', signId: chosen[0].id, options: shuffle([chosen[0].id, ...getDistractors(chosen[0].id, 3)]) },
+        { type: 'word-to-visual', signId: chosen[1].id, options: shuffle([chosen[1].id, ...getDistractors(chosen[1].id, 3)]) },
+        { type: 'match', pairs: chosen.slice(0, 4).map(s => s.id) },
+        { type: 'fluid', signId: chosen[2].id, options: shuffle([chosen[2].id, ...getDistractors(chosen[2].id, 3)]) }
+      ];
+      if (mode === 'expert') {
+        const seq = [chosen[3].id, chosen[4].id];
+        const cp = seq.map(id => SIGNS_MAP[id].word).join(' → ');
+        q.push({ type: 'sequence', seq, correctPhrase: cp, options: shuffle([cp, `${chosen[0].word} → ${chosen[1].word}`, `${chosen[2].word} → ${chosen[5].word}`, `${chosen[4].word} → ${chosen[0].word}`]) });
+      }
+      currentLesson = { levelId: null, title: mode === 'expert' ? 'Reto Fluido Experto' : 'Práctica Libre', signsTouched: chosen.map(s => s.id), queue: q, index: 0 };
+      SoundEngine.setDucked(true);
+      document.getElementById('lesson-modal').classList.add('open');
+      renderExercise();
+    }
+
+    function startSingleSignPractice(sid) {
+      currentLesson = {
+        levelId: null, title: `Práctica: ${SIGNS_MAP[sid].word}`, signsTouched: [sid], index: 0,
+        queue: [
+          { type: 'intro', signId: sid },
+          { type: 'visual-to-word', signId: sid, options: shuffle([sid, ...getDistractors(sid, 3)]) },
+          { type: 'word-to-visual', signId: sid, options: shuffle([sid, ...getDistractors(sid, 3)]) }
+        ]
+      };
+      SoundEngine.setDucked(true);
+      document.getElementById('lesson-modal').classList.add('open');
+      renderExercise();
+    }
+
+    function renderExercise() {
+      if (seqTimer) { clearInterval(seqTimer); seqTimer = null; }
+      const fb = document.getElementById('lesson-feedback');
+      fb.className = 'feedback-bar';
+
+      if (currentLesson.index >= currentLesson.queue.length) { renderLessonComplete(); return; }
+      const ex = currentLesson.queue[currentLesson.index];
+      document.getElementById('lesson-progress').style.width = Math.round((currentLesson.index / currentLesson.queue.length) * 100) + '%';
+      document.getElementById('lesson-step-label').textContent = `${currentLesson.index + 1}/${currentLesson.queue.length}`;
+      const body = document.getElementById('lesson-body');
+
+      if (ex.type === 'intro') {
+        const s = SIGNS_MAP[ex.signId];
+        body.innerHTML = `
+          <span class="ex-type-tag">Descubrimiento</span>
+          <h2 class="ex-prompt">${s.word}</h2>
+          <div class="svg-stage">${renderSignSVG(s.id, { animated: true, size: 146 })}${renderSpeedBar()}</div>
+          <div class="guide-list">
+            <div class="guide-row"><strong>Mano:</strong> ${s.handshape}</div>
+            <div class="guide-row"><strong>Ubicación y movimiento:</strong> ${s.position} · ${s.movement}</div>
+            <div class="guide-row"><strong>Expresión:</strong> ${s.expression}</div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="SoundEngine.sfx('correct'); markLearned('${s.id}'); currentLesson.index++; renderExercise();">¡Listo, continuar!</button>`;
+      } else if (ex.type === 'visual-to-word' || ex.type === 'fluid') {
+        const isFluid = ex.type === 'fluid';
+        body.innerHTML = `
+          <span class="ex-type-tag">${isFluid ? 'Comprensión Fluida (Ritmo Natural)' : 'Visual → Palabra'}</span>
+          <h2 class="ex-prompt">${isFluid ? 'Observa a ritmo natural: ¿qué significa?' : '¿Qué significa esta seña?'}</h2>
+          <div class="svg-stage">${renderSignSVG(ex.signId, { animated: true, size: 144, speed: isFluid ? 'fluid' : null })}${isFluid ? '' : renderSpeedBar()}</div>
+          <div class="options-grid">
+            ${ex.options.map(oid => `<button class="opt-btn" onclick="checkChoice(this, '${oid}', '${ex.signId}')">${SIGNS_MAP[oid].word}</button>`).join('')}
+          </div>`;
+      } else if (ex.type === 'word-to-visual') {
+        body.innerHTML = `
+          <span class="ex-type-tag">Palabra → Visual</span>
+          <h2 class="ex-prompt">Elige la seña de “${SIGNS_MAP[ex.signId].word}”</h2>
+          <div class="options-grid">
+            ${ex.options.map(oid => `<button class="opt-btn" onclick="checkChoice(this, '${oid}', '${ex.signId}')">${renderSignSVG(oid, { animated: true, size: 84 })}</button>`).join('')}
+          </div>`;
+      } else if (ex.type === 'scenario') {
+        body.innerHTML = `
+          <span class="ex-type-tag">Escenario Cotidiano</span>
+          <h2 class="ex-prompt">¿Qué seña usarías en esta situación?</h2>
+          <div class="scenario-box">${ex.prompt}</div>
+          <div class="options-grid">
+            ${ex.options.map(oid => `<button class="opt-btn" onclick="checkChoice(this, '${oid}', '${ex.signId}')">${renderSignSVG(oid, { animated: false, size: 70 })}<span>${SIGNS_MAP[oid].word}</span></button>`).join('')}
+          </div>`;
+      } else if (ex.type === 'match') {
+        const left = shuffle(ex.pairs), right = shuffle(ex.pairs);
+        currentLesson.matchState = { selLeft: null, selRight: null, matched: 0, total: ex.pairs.length };
+        body.innerHTML = `
+          <span class="ex-type-tag">Conectar Pares</span>
+          <h2 class="ex-prompt">Une cada seña con su significado</h2>
+          <div class="match-cols">
+            <div class="match-col">${left.map(id => `<button class="match-item" data-side="left" data-id="${id}" onclick="selectMatch(this,'left','${id}')">${renderSignSVG(id, { animated: false, size: 56 })}</button>`).join('')}</div>
+            <div class="match-col">${right.map(id => `<button class="match-item" data-side="right" data-id="${id}" onclick="selectMatch(this,'right','${id}')">${SIGNS_MAP[id].word}</button>`).join('')}</div>
+          </div>`;
+      } else if (ex.type === 'build') {
+        currentLesson.buildSelected = [];
+        body.innerHTML = `
+          <span class="ex-type-tag">Construir Oración</span>
+          <h2 class="ex-prompt">${ex.prompt}</h2>
+          <div class="build-slots" id="build-slots"><span style="color:var(--text-muted); font-size:0.82rem;">Toca las fichas en orden...</span></div>
+          <div class="build-bank" id="build-bank">${ex.bank.map((id, i) => `<button class="word-token" data-idx="${i}" onclick="pickBuildToken('${id}',${i},this)">${SIGNS_MAP[id].word}</button>`).join('')}</div>
+          <div style="display:flex; gap:8px; justify-content:center;">
+            <button class="btn btn-outline btn-sm" onclick="clearBuild()">Limpiar</button>
+            <button class="btn btn-primary btn-sm" onclick="checkBuild()">Comprobar</button>
+          </div>`;
+      } else if (ex.type === 'sequence') {
+        body.innerHTML = `
+          <span class="ex-type-tag">Diálogo en Secuencia</span>
+          <h2 class="ex-prompt">Interpreta la secuencia de ${ex.seq.length} señas</h2>
+          <div class="svg-stage">
+            <div id="seq-stage">${renderSignSVG(ex.seq[0], { animated: true, size: 138 })}</div>
+            <div id="seq-indicator" style="font-size:0.78rem; font-weight:700; color:var(--accent-deep);">Seña 1 de ${ex.seq.length}</div>
+          </div>
+          <div class="options-grid">
+            ${ex.options.map(opt => `<button class="opt-btn" style="font-size:0.82rem;" onclick="checkSequence(this, '${opt.replace(/'/g,"\\'")}', '${ex.correctPhrase.replace(/'/g,"\\'")}')">${opt}</button>`).join('')}
+          </div>`;
+        let sIdx = 0;
+        seqTimer = setInterval(() => {
+          sIdx = (sIdx + 1) % ex.seq.length;
+          const stEl = document.getElementById('seq-stage');
+          const inEl = document.getElementById('seq-indicator');
+          if (stEl && inEl) {
+            stEl.innerHTML = renderSignSVG(ex.seq[sIdx], { animated: true, size: 138 });
+            inEl.textContent = `Seña ${sIdx + 1} de ${ex.seq.length}`;
+          }
+        }, 1900);
+      }
+    }
+
+    function checkChoice(btn, chosenId, correctId) {
+      document.querySelectorAll('#lesson-body .opt-btn').forEach(b => b.disabled = true);
+      const s = SIGNS_MAP[correctId];
+      if (chosenId === correctId) {
+        btn.classList.add('correct'); SoundEngine.sfx('correct'); markLearned(correctId);
+        showFeedback(true, `¡Excelente! <strong>${s.word}</strong>: ${s.movement}.`);
+      } else {
+        btn.classList.add('wrong'); SoundEngine.sfx('wrong');
+        currentLesson.queue.push({ ...currentLesson.queue[currentLesson.index] });
+        showFeedback(false, `Con calma: la seña era <strong>${s.word}</strong> (${s.movement}). Volverá al final para practicarla.`);
+      }
+    }
+
+    function checkSequence(btn, chosen, correct) {
+      document.querySelectorAll('#lesson-body .opt-btn').forEach(b => b.disabled = true);
+      if (chosen === correct) {
+        btn.classList.add('correct'); SoundEngine.sfx('correct');
+        showFeedback(true, `¡Interpretación fluida perfecta! (${correct})`);
+      } else {
+        btn.classList.add('wrong'); SoundEngine.sfx('wrong');
+        currentLesson.queue.push({ ...currentLesson.queue[currentLesson.index] });
+        showFeedback(false, `La secuencia era: <strong>${correct}</strong>. La repasaremos al final.`);
+      }
+    }
+
+    function selectMatch(el, side, id) {
+      SoundEngine.sfx('click');
+      const ms = currentLesson.matchState;
+      document.querySelectorAll(`.match-item[data-side="${side}"]`).forEach(x => x.classList.remove('selected'));
+      el.classList.add('selected');
+      if (side === 'left') ms.selLeft = { el, id }; else ms.selRight = { el, id };
+      if (ms.selLeft && ms.selRight) {
+        const L = ms.selLeft, R = ms.selRight; ms.selLeft = null; ms.selRight = null;
+        if (L.id === R.id) {
+          L.el.classList.remove('selected'); R.el.classList.remove('selected');
+          L.el.classList.add('matched'); R.el.classList.add('matched');
+          ms.matched++; markLearned(L.id); SoundEngine.sfx('match', ms.matched - 1);
+          if (ms.matched === ms.total) showFeedback(true, '¡Todos los pares conectados con serenidad!');
+        } else {
+          L.el.classList.add('wrong'); R.el.classList.add('wrong'); SoundEngine.sfx('wrong');
+          setTimeout(() => { L.el.classList.remove('selected','wrong'); R.el.classList.remove('selected','wrong'); }, 480);
+        }
+      }
+    }
+
+    function pickBuildToken(id, idx, btn) { SoundEngine.sfx('click'); btn.classList.add('used'); currentLesson.buildSelected.push({ id, idx }); renderBuildSlots(); }
+    function renderBuildSlots() {
+      const s = document.getElementById('build-slots');
+      if (!currentLesson.buildSelected.length) { s.innerHTML = '<span style="color:var(--text-muted); font-size:0.82rem;">Toca las fichas en orden...</span>'; return; }
+      s.innerHTML = currentLesson.buildSelected.map((it, p) => `<button class="word-token" onclick="removeBuildToken(${p})">${SIGNS_MAP[it.id].word} ✕</button>`).join('');
+    }
+    function removeBuildToken(p) {
+      SoundEngine.sfx('click');
+      const rem = currentLesson.buildSelected.splice(p, 1)[0];
+      const b = document.querySelector(`#build-bank .word-token[data-idx="${rem.idx}"]`);
+      if (b) b.classList.remove('used');
+      renderBuildSlots();
+    }
+    function clearBuild() {
+      SoundEngine.sfx('click'); currentLesson.buildSelected = [];
+      document.querySelectorAll('#build-bank .word-token').forEach(b => b.classList.remove('used'));
+      renderBuildSlots();
+    }
+    function checkBuild() {
+      const ex = currentLesson.queue[currentLesson.index];
+      const u = currentLesson.buildSelected.map(x => x.id);
+      if (u.length === ex.answer.length && u.every((id, i) => id === ex.answer[i])) {
+        SoundEngine.sfx('correct'); showFeedback(true, '¡Oración construida a la perfección!');
+      } else {
+        SoundEngine.sfx('wrong'); currentLesson.queue.push({ ...ex });
+        showFeedback(false, `El orden ideal es: <strong>${ex.answer.map(id => SIGNS_MAP[id].word).join(' + ')}</strong>.`);
+      }
+    }
+
+    function showFeedback(ok, html) {
+      const fb = document.getElementById('lesson-feedback');
+      document.getElementById('feedback-text').innerHTML = html;
+      fb.className = `feedback-bar show ${ok ? 'ok' : 'retry'}`;
+    }
+    function nextExercise() { SoundEngine.sfx('click'); currentLesson.index++; renderExercise(); }
+    function markLearned(id) { if (!state.learnedSigns.includes(id)) state.learnedSigns.push(id); }
+
+    function renderLessonComplete() {
+      SoundEngine.sfx('complete');
+      document.getElementById('lesson-progress').style.width = '100%';
+      document.getElementById('lesson-step-label').textContent = 'Listo';
+
+      if (currentLesson.levelId && !state.completedLevels.includes(currentLesson.levelId)) {
+        state.completedLevels.push(currentLesson.levelId);
+        state.xp += 50;
+      } else {
+        state.xp += 20;
+      }
+      currentLesson.signsTouched.forEach(markLearned);
+      saveState();
+
+      const nextLvl = currentLesson.levelId ? ALL_LEVELS.find(l => l.id === currentLesson.levelId + 1) : null;
+      const certHtml = currentLesson.isFinalCert ? `
+        <div class="cert-card">
+          <div style="font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:700;">Certificación de Maestría</div>
+          <h3 style="font-size:1.8rem; margin:6px 0;">Nivel Experto (C1–C2)</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin:0 0 10px;">Otorgado a <strong>${state.userName || 'Estudiante de Señales'}</strong> por completar los 40 niveles y 96 señas.</p>
+          <button class="btn btn-soft btn-sm" onclick="copyMagicLink()">Compartir enlace con mi logro</button>
+        </div>` : '';
+
+      document.getElementById('lesson-body').innerHTML = `
+        <div style="text-align:center; padding:8px 4px;">
+          ${renderLoveLogoSVG(80)}
+          <h2 style="font-size:1.95rem; margin:6px 0;">¡Nivel Completado!</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:14px;">Has completado <strong>${currentLesson.title}</strong> (+${currentLesson.levelId ? 50 : 20} XP).</p>
+          ${certHtml}
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+            ${nextLvl ? `<button class="btn btn-primary" onclick="startLevel(${nextLvl.id})">Siguiente: ${nextLvl.title}</button>` : ''}
+            <button class="btn btn-soft" onclick="closeLesson()">Volver a la ruta</button>
+          </div>
+        </div>`;
+    }
+
+    function closeLesson() {
+      if (seqTimer) { clearInterval(seqTimer); seqTimer = null; }
+      SoundEngine.sfx('click'); SoundEngine.setDucked(false);
+      closeModal('lesson-modal'); renderLearnPath();
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    /* =========================================================================
+     * 9. AJUSTES, AUDIO Y UTILIDADES
+     * ========================================================================= */
+    function renderProgressView() {
+      const rk = computeRankInfo();
+      document.getElementById('user-name-input').value = state.userName || '';
+      document.getElementById('p-rank').textContent = rk.code;
+      document.getElementById('p-levels').textContent = `${state.completedLevels.length}/40`;
+      document.getElementById('p-signs').textContent = `${state.learnedSigns.length}/96`;
+      document.getElementById('p-xp').textContent = state.xp;
+      document.getElementById('p-streak').textContent = state.streak;
+      document.getElementById('switch-music').classList.toggle('on', state.audio.musicOn);
+      document.getElementById('switch-sfx').classList.toggle('on', state.audio.sfxOn);
+      document.getElementById('vol-music').value = state.audio.musicVol;
+      document.getElementById('vol-sfx').value = state.audio.sfxVol;
+      renderThemeGrid();
+    }
+
+    function renderThemeGrid() {
+      const g = document.getElementById('theme-grid'); if (!g) return;
+      g.innerHTML = THEMES.map(t => `
+        <div class="theme-card ${state.theme === t.id ? 'active' : ''}" onclick="applyTheme('${t.id}')">
+          <div class="theme-swatch" style="background:${t.color};"></div>
+          <div class="theme-name">${t.name}</div>
+        </div>`).join('');
+    }
+
+    function renderPracticeUnits() {
+      document.getElementById('practice-units').innerHTML = UNIT_META.map(u => `
+        <button class="opt-btn" style="font-size:0.82rem;" onclick="startFreePractice(${u.id})">U${u.id}: ${u.title}</button>
+      `).join('');
+    }
+
+    function saveUserName() {
+      SoundEngine.sfx('click');
+      state.userName = document.getElementById('user-name-input').value.trim();
+      saveState('Nombre guardado'); renderLearnPath();
+    }
+
+    function toggleMusic() {
+      state.audio.musicOn = !state.audio.musicOn;
+      if (state.audio.musicOn) SoundEngine.startMusic(); else SoundEngine.stopMusic();
+      document.getElementById('btn-music-top').classList.toggle('active-audio', state.audio.musicOn);
+      document.getElementById('switch-music').classList.toggle('on', state.audio.musicOn);
+      saveState(); showToast(state.audio.musicOn ? 'Música ambiental activada' : 'Música pausada');
+    }
+
+    function toggleSfx() {
+      state.audio.sfxOn = !state.audio.sfxOn;
+      document.getElementById('btn-sfx-top').classList.toggle('active-audio', state.audio.sfxOn);
+      document.getElementById('switch-sfx').classList.toggle('on', state.audio.sfxOn);
+      if (state.audio.sfxOn) SoundEngine.sfx('click');
+      saveState();
+    }
+    function setMusicVol(v) { state.audio.musicVol = parseFloat(v); SoundEngine.updateVolumes(); saveState(); }
+    function setSfxVol(v) { state.audio.sfxVol = parseFloat(v); SoundEngine.updateVolumes(); saveState(); }
+
+    function openResetModal() { SoundEngine.sfx('click'); closeModal('save-modal'); document.getElementById('reset-modal').classList.add('open'); }
+    function confirmResetProgress() {
+      state = structuredClone(DEFAULT_STATE); saveState(); applyTheme('cielo');
+      closeModal('reset-modal'); renderLearnPath(); renderProgressView(); showToast('Progreso reiniciado');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Drag & drop para JSON
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('header-logo').innerHTML = renderLoveLogoSVG(40);
+      document.getElementById('hero-logo').innerHTML = renderLoveLogoSVG(64);
+      document.getElementById('practice-logo').innerHTML = renderLoveLogoSVG(62);
+      document.getElementById('btn-sfx-top').classList.toggle('active-audio', state.audio.sfxOn);
+
+      const dz = document.getElementById('json-drop-zone');
+      if (dz) {
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', e => {
+          e.preventDefault(); dz.classList.remove('dragover');
+          const file = e.dataTransfer.files[0];
+          if (file) restoreFromFile({ target: { files: [file] } });
+        });
+      }
+
+      applyTheme(state.theme);
+      renderLearnPath();
+      renderVocabFilters();
+      renderVocab();
+      renderPracticeUnits();
+      renderProgressView();
+      saveState();
+      checkMagicHash();
+    });
+  </script>
+</body>
+</html>
